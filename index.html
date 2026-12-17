@@ -1,24 +1,31 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Achadinhos da Shopee</title>
+<title>Garimpo da Teté</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;font-family:system-ui,sans-serif;background:#fff5f0;color:#222}
-  header{background:#ee4d2d;color:#fff;padding:20px 16px;text-align:center}
-  header h1{margin:0;font-size:22px} header p{margin:6px 0 0;opacity:.9}
-  #busca{display:block;margin:14px auto;width:calc(100% - 32px);max-width:480px;padding:12px;
-         font-size:16px;border:2px solid #ee4d2d;border-radius:10px;box-sizing:border-box}
-  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0 12px 24px;max-width:960px;margin:auto}
-  .card{position:relative;background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 4px #0002}
+  :root{--creme:#fff6ec;--pessego:#f7bea8;--terra:#de6852;--marrom:#803428;--ouro:#f2b446}
+  body{margin:0;font-family:"Fredoka",system-ui,sans-serif;background:var(--creme);color:var(--marrom)}
+  header{background:radial-gradient(circle at 50% 30%,#fff6ec 0,#fbd9c8 60%,var(--pessego) 100%);padding:22px 16px 18px;text-align:center}
+  header img{max-width:min(300px,75%);height:auto;display:block;margin:0 auto}
+  header h1{margin:0;font-size:30px;color:var(--terra);text-shadow:2px 2px 0 var(--marrom)}
+  header p{margin:10px 0 0;font-weight:600}
+  #busca{display:block;margin:16px auto;width:calc(100% - 32px);max-width:480px;padding:12px 16px;font-family:inherit;
+         font-size:17px;color:var(--marrom);background:#fff;border:3px solid var(--terra);border-radius:999px;box-sizing:border-box;outline:none}
+  #busca:focus{border-color:var(--ouro)}
+  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:0 12px 24px;max-width:960px;margin:auto}
+  .card{position:relative;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;
+        border:2px solid #f3d2c3;box-shadow:0 4px 12px #c9705a22}
   .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-  .num{position:absolute;top:8px;left:8px;background:#222;color:#fff;font-weight:700;padding:3px 8px;border-radius:8px}
-  .off{position:absolute;top:8px;right:8px;background:#ee4d2d;color:#fff;font-weight:700;padding:3px 8px;border-radius:8px}
-  .info{padding:8px 10px 12px} .info p{margin:0 0 6px;font-size:13px;line-height:1.3;height:3.9em;overflow:hidden}
-  .info strong{color:#ee4d2d;font-size:18px;display:block}
-  .btn{display:block;margin-top:8px;background:#ee4d2d;color:#fff;text-align:center;padding:8px;border-radius:8px;font-weight:600}
-  footer{text-align:center;font-size:12px;color:#888;padding:0 16px 24px}
+  .num{position:absolute;top:8px;left:8px;background:var(--marrom);color:#fff;font-weight:700;padding:3px 10px;border-radius:999px}
+  .off{position:absolute;top:8px;right:8px;background:var(--ouro);color:var(--marrom);font-weight:700;padding:3px 10px;border-radius:999px;border:2px solid var(--marrom)}
+  .info{padding:8px 10px 12px} .info p{margin:0 0 6px;font-size:13px;line-height:1.3;height:3.9em;overflow:hidden;color:#5a3a33}
+  .info strong{color:var(--terra);font-size:19px;display:block}
+  .btn{display:block;margin-top:8px;background:var(--terra);color:#fff;text-align:center;padding:8px;border-radius:999px;font-weight:600}
+  footer{text-align:center;font-size:12px;color:#a0756a;padding:0 16px 24px}
 </style></head><body>
-<header><h1>🛍️ Achadinhos da Shopee</h1><p>Digite o número que apareceu no post</p></header>
+<header><img src="logo.png" alt="Garimpo da Teté"><p>Digite o número que apareceu no post 👇</p></header>
 <input id="busca" type="search" inputmode="numeric" placeholder="Ex.: 12">
 <main>
     <a class="card" href="https://s.shopee.com.br/2qWwZ8fikJ" target="_blank" rel="noopener" data-n="7">
@@ -57,7 +64,7 @@
       <div class="info"><p>Fone Bluetooth 5.3 Original  Cancelamento de Ruído + Bateria 30h À Prova D’Água</p><strong>R$ 115,00</strong><span class="btn">🛒 Ver na Shopee</span></div>
     </a>
 </main>
-<footer>Atualizado em 17/12/2026 16:54. Links de afiliado: posso receber comissão pelas compras, sem custo extra para você.</footer>
+<footer>Atualizado em 17/12/2026 16:58. Links de afiliado: posso receber comissão pelas compras, sem custo extra para você.</footer>
 <script>
   document.getElementById("busca").addEventListener("input", e => {
     const q = e.target.value.replace(/\D/g, "");
