@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7bea8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Enviar vídeo">
+<title>Garimpo da Teté · Enviar vídeo</title>
+<style>
+  :root { --creme:#fbf4ec; --rose:#e8a598; --rose-esc:#c9766a; --dourado:#c79a4b; --texto:#4a3530; --cinza:#8a7a74; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--creme); color:var(--texto);
+         padding:16px 16px calc(24px + env(safe-area-inset-bottom)); max-width:560px; margin-inline:auto; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  header img { width:44px; height:44px; border-radius:12px; }
+  h1 { font-size:1.2rem; margin:0; }
+  header small { color:var(--cinza); display:block; }
+  header button { margin-left:auto; }
+  .card { background:#fff; border-radius:16px; padding:16px; margin-bottom:16px; box-shadow:0 1px 4px #0001; }
+  h2 { font-size:1rem; margin:0 0 12px; }
+  label { display:block; font-weight:600; font-size:.9rem; margin:12px 0 6px; }
+  input[type=text], input[type=password], input[type=url], textarea {
+    width:100%; padding:12px; border:1px solid #e5d8cf; border-radius:10px; font:inherit; background:#fffdfb; }
+  textarea { min-height:90px; resize:vertical; }
+  button { font:inherit; border:0; border-radius:12px; padding:12px 16px; cursor:pointer; font-weight:600; }
+  .principal { background:var(--rose-esc); color:#fff; width:100%; padding:16px; font-size:1.05rem; margin-top:16px; }
+  .principal:disabled { opacity:.5; }
+  .sec { background:#f3e6dd; color:var(--texto); }
+  .mini { padding:8px 12px; font-size:.85rem; }
+  .perigo { background:#fde2df; color:#a33; }
+  .botoes { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .botoes label { margin:0; }
+  .escolher { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:#f3e6dd;
+              border-radius:12px; padding:18px 8px; font-weight:600; cursor:pointer; text-align:center; }
+  .escolher span { font-size:1.6rem; }
+  .escolher input { display:none; }
+  video { width:100%; max-height:50vh; border-radius:12px; background:#000; margin-top:12px; }
+  .info { font-size:.85rem; color:var(--cinza); margin-top:6px; }
+  .aviso { font-size:.85rem; background:#fff4d6; border-radius:10px; padding:10px; margin-top:10px; }
+  .erro { background:#fde2df; color:#8a2a2a; }
+  .ok { background:#e2f4e4; color:#245c2c; }
+  progress { width:100%; height:12px; margin-top:12px; accent-color:var(--rose-esc); }
+  #status { white-space:pre-wrap; }
+  ul { list-style:none; padding:0; margin:0; }
+  li { display:flex; gap:10px; align-items:center; padding:10px 0; border-top:1px solid #f0e6df; }
+  li:first-child { border-top:0; }
+  li .nome { flex:1; min-width:0; font-size:.9rem; overflow-wrap:anywhere; }
+  li .nome small { color:var(--cinza); display:block; }
+  .linha { display:flex; gap:10px; align-items:center; justify-content:space-between; }
+  .escondido { display:none !important; }
+  a { color:var(--rose-esc); }
+</style>
+</head>
+<body>
+<header>
+  <img src="icone-192.png" alt="">
+  <div><h1>Enviar vídeo pro robô</h1><small>Garimpo da Teté</small></div>
+  <button class="sec mini" id="btnConfig" type="button">⚙️ Ajustes</button>
+</header>
+
+<!-- Ajustes: token do GitHub -->
+<section class="card escondido" id="telaConfig">
+  <h2>Ajustes (só na 1ª vez)</h2>
+  <label for="cfgToken">Token do GitHub</label>
+  <input type="password" id="cfgToken" autocomplete="off" placeholder="github_pat_...">
+  <div class="info">Crie um token "fine-grained" só para o repositório do robô, com permissão <b>Contents: Read and write</b>
+    (e <b>Actions: Read and write</b> se quiser o botão "Postar agora"). Ele fica salvo só neste celular.</div>
+  <label for="cfgRepo">Repositório</label>
+  <input type="text" id="cfgRepo" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <label for="cfgBranch">Branch</label>
+  <input type="text" id="cfgBranch" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <button class="principal" id="btnSalvarCfg" type="button">Salvar e testar</button>
+  <div id="cfgStatus" class="aviso escondido"></div>
+  <button class="perigo mini" id="btnEsquecer" type="button" style="margin-top:12px">Apagar token deste celular</button>
+</section>
+
+<!-- Envio -->
+<section class="card" id="telaEnvio">
+  <h2>1. O vídeo</h2>
+  <div class="botoes">
+    <label class="escolher"><span>🎥</span>Gravar agora
+      <input type="file" id="arqCamera" accept="video/*" capture="environment"></label>
+    <label class="escolher"><span>🖼️</span>Da galeria
+      <input type="file" id="arqGaleria" accept="video/*"></label>
+  </div>
+  <video id="previa" class="escondido" controls playsinline muted></video>
+  <div id="videoInfo" class="info"></div>
+  <div id="videoAviso" class="aviso escondido"></div>
+
+  <h2 style="margin-top:20px">2. O produto</h2>
+  <label for="link">Link da Shopee (pode colar o texto inteiro do "Compartilhar")</label>
+  <div class="linha">
+    <input type="url" id="link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://s.shopee.com.br/...">
+    <button class="sec mini" id="btnColar" type="button">Colar</button>
+  </div>
+  <div id="linkInfo" class="info"></div>
+
+  <label for="legenda">Legenda (opcional; em branco o robô escreve a dele)</label>
+  <textarea id="legenda" placeholder="Achei essa panela e não aguentei..."></textarea>
+
+  <button class="principal" id="btnEnviar" type="button" disabled>Mandar pra fila</button>
+  <progress id="progresso" class="escondido" max="100" value="0"></progress>
+  <div id="status" class="aviso escondido"></div>
+</section>
+
+<!-- Fila -->
+<section class="card">
+  <div class="linha"><h2 style="margin:0">Fila do robô</h2>
+    <button class="sec mini" id="btnAtualizar" type="button">↻ Atualizar</button></div>
+  <div class="info">O robô posta 1 vídeo às 11h e 19h e apaga da fila.</div>
+  <ul id="fila" style="margin-top:8px"></ul>
+  <button class="sec" id="btnPostarAgora" type="button" style="width:100%;margin-top:12px">🚀 Postar o próximo agora</button>
+  <div id="filaStatus" class="aviso escondido"></div>
+</section>
+
+<script>
+"use strict";
+const LIMITE_MB = 95;
+const API = "https://api.github.com";
+const $ = (id) => document.getElementById(id);
+
+// ---------- Ajustes ----------
+const cfg = {
+  token: localStorage.getItem("gh_token") || "",
+  repo: localStorage.getItem("gh_repo") || "ErisonFelipe/robo-garimpo",
+  branch: localStorage.getItem("gh_branch") || "main",
+};
+function mostrarConfig(abrir) { $("telaConfig").classList.toggle("escondido", !abrir); }
+$("cfgToken").value = cfg.token; $("cfgRepo").value = cfg.repo; $("cfgBranch").value = cfg.branch;
+$("btnConfig").onclick = () => mostrarConfig($("telaConfig").classList.contains("escondido"));
+$("btnSalvarCfg").onclick = async () => {
+  cfg.token = $("cfgToken").value.trim();
+  cfg.repo = $("cfgRepo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/+$/, "");
+  cfg.branch = $("cfgBranch").value.trim() || "main";
+  localStorage.setItem("gh_token", cfg.token); localStorage.setItem("gh_repo", cfg.repo); localStorage.setItem("gh_branch", cfg.branch);
+  const s = $("cfgStatus"); s.className = "aviso"; s.textContent = "Testando...";
+  try {
+    const r = await gh(`/repos/${cfg.repo}`);
+    if (!r.permissions || !r.permissions.push) throw new Error("o token não tem permissão de escrita (Contents: Read and write).");
+    s.className = "aviso ok"; s.textContent = "✅ Tudo certo, conectado em " + r.full_name + ".";
+    setTimeout(() => mostrarConfig(false), 1200);
+    atualizarFila(); atualizarBotao();
+  } catch (e) { s.className = "aviso erro"; s.textContent = "❌ " + e.message; }
+};
+$("btnEsquecer").onclick = () => {
+  localStorage.removeItem("gh_token"); cfg.token = ""; $("cfgToken").value = "";
+  $("cfgStatus").className = "aviso"; $("cfgStatus").textContent = "Token apagado deste celular.";
+  atualizarBotao();
+};
+
+// ---------- GitHub API ----------
+async function gh(caminho, opcoes = {}) {
+  const headers = { Authorization: "Bearer " + cfg.token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  if (opcoes.body) headers["Content-Type"] = "application/json";
+  const r = await fetch(API + caminho, { ...opcoes, headers, cache: "no-store" });
+  if (!r.ok) {
+    let msg = r.status + "";
+    try { msg = (await r.json()).message || msg; } catch (_) {}
+    if (r.status === 401) msg = "token inválido ou vencido. Abra ⚙️ Ajustes e cole um novo.";
+    if (r.status === 404) msg = "repositório não encontrado (confira o nome, e se o token tem acesso a ele).";
+    const err = new Error(msg); err.status = r.status; throw err;
+  }
+  return r.status === 204 ? null : r.json();
+}
+
+// Sobe um blob grande com barra de progresso (fetch não dá progresso de upload)
+function subirBlobGrande(corpo, aoProgredir) {
+  return new Promise((ok, falha) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", `${API}/repos/${cfg.repo}/git/blobs`);
+    x.setRequestHeader("Authorization", "Bearer " + cfg.token);
+    x.setRequestHeader("Accept", "application/vnd.github+json");
+    x.setRequestHeader("Content-Type", "application/json");
+    x.upload.onprogress = (e) => e.lengthComputable && aoProgredir(e.loaded / e.total);
+    x.onload = () => {
+      if (x.status >= 200 && x.status < 300) return ok(JSON.parse(x.responseText).sha);
+      let msg = "erro " + x.status; try { msg = JSON.parse(x.responseText).message || msg; } catch (_) {}
+      falha(new Error(msg));
+    };
+    x.onerror = () => falha(new Error("a internet caiu no meio do envio. Tente de novo (de preferência no Wi-Fi)."));
+    x.send(corpo);
+  });
+}
+
+// Lê o arquivo em base64 sem montar uma string gigante de JSON
+function lerBase64(arquivo) {
+  return new Promise((ok, falha) => {
+    const fr = new FileReader();
+    fr.onload = () => ok(String(fr.result).split(",", 2)[1] || "");
+    fr.onerror = () => falha(new Error("não consegui ler o vídeo do celular."));
+    fr.readAsDataURL(arquivo);
+  });
+}
+
+// Faz 1 commit com vários arquivos (sha=null apaga). Tenta de novo se o robô commitou no meio.
+async function commitar(arquivos, mensagem) {
+  for (let tentativa = 1; ; tentativa++) {
+    const ref = await gh(`/repos/${cfg.repo}/git/ref/heads/${encodeURIComponent(cfg.branch)}`);
+    const pai = await gh(`/repos/${cfg.repo}/git/commits/${ref.object.sha}`);
+    const arvore = await gh(`/repos/${cfg.repo}/git/trees`, { method: "POST", body: JSON.stringify({
+      base_tree: pai.tree.sha, tree: arquivos.map((a) => ({ path: a.path, mode: "100644", type: "blob", sha: a.sha })) }) });
+    const novo = await gh(`/repos/${cfg.repo}/git/commits`, { method: "POST", body: JSON.stringify({
+      message: mensagem, tree: arvore.sha, parents: [ref.object.sha] }) });
+    try {
+      await gh(`/repos/${cfg.repo}/git/refs/heads/${encodeURIComponent(cfg.branch)}`, { method: "PATCH", body: JSON.stringify({ sha: novo.sha }) });
+      return novo.sha;
+    } catch (e) {
+      if (e.status === 422 && tentativa < 4) continue; // alguém commitou antes; refaz em cima do novo
+      throw e;
+    }
+  }
+}
+
+// ---------- Vídeo ----------
+let video = null;
+function escolherVideo(arquivo) {
+  video = arquivo || null;
+  const p = $("previa"), av = $("videoAviso");
+  av.classList.add("escondido"); av.className = "aviso escondido";
+  if (!video) { p.classList.add("escondido"); $("videoInfo").textContent = ""; atualizarBotao(); return; }
+  const mb = video.size / 1048576;
+  $("videoInfo").textContent = `${video.name || "vídeo"} · ${mb.toFixed(1)} MB`;
+  p.src = URL.createObjectURL(video); p.classList.remove("escondido");
+  p.onloadedmetadata = () => {
+    const seg = p.duration;
+    if (isFinite(seg)) $("videoInfo").textContent += ` · ${Math.round(seg)} s`;
+    if (isFinite(seg) && seg > 90) avisar(av, "⚠️ Mais de 90 s: o Instagram aceita, mas o Reel da Página do Facebook vai ser recusado.");
+    if (p.videoWidth > p.videoHeight) avisar(av, "⚠️ Vídeo deitado. Reels ficam muito melhores em pé (9:16).");
+  };
+  if (mb > LIMITE_MB) avisar(av, `❌ Vídeo grande demais (${mb.toFixed(0)} MB). O GitHub aceita até ~${LIMITE_MB} MB. Grave em 1080p (não 4K) ou corte o vídeo.`, true);
+  atualizarBotao();
+}
+function avisar(el, texto, erro) { el.className = "aviso" + (erro ? " erro" : ""); el.textContent = (el.textContent && !el.classList.contains("escondido") ? el.textContent + "\n" : "") + texto; }
+$("arqCamera").onchange = (e) => escolherVideo(e.target.files[0]);
+$("arqGaleria").onchange = (e) => escolherVideo(e.target.files[0]);
+
+// ---------- Link ----------
+function extrairLink(texto) {
+  const m = String(texto || "").match(/https?:\/\/[^\s"'<>]+/i);
+  return m ? m[0].replace(/[).,;!]+$/, "") : "";
+}
+function extrairItemId(link) {
+  let m = link.match(/-i\.(\d+)\.(\d+)/) || link.match(/\/product\/(\d+)\/(\d+)/);
+  return m ? m[2] : "";
+}
+function linkOk(link) { return /^https?:\/\/([a-z0-9-]+\.)*(shopee\.com\.br|shope\.ee|shp\.ee)(\/|$)/i.test(link); }
+function analisarLink() {
+  const bruto = $("link").value.trim(), link = extrairLink(bruto) || bruto;
+  if (link !== bruto && link) $("link").value = link;
+  const info = $("linkInfo");
+  if (!link) info.textContent = "";
+  else if (!linkOk(link)) info.textContent = "⚠️ Isso não parece um link da Shopee.";
+  else info.textContent = extrairItemId(link) ? "✅ Produto nº " + extrairItemId(link) : "✅ Link curto: o robô descobre o produto sozinho.";
+  atualizarBotao();
+}
+$("link").addEventListener("input", analisarLink);
+$("link").addEventListener("change", analisarLink);
+$("btnColar").onclick = async () => {
+  try { $("link").value = await navigator.clipboard.readText(); analisarLink(); }
+  catch (_) { $("link").focus(); $("linkInfo").textContent = "O celular não deixou colar por aqui. Segure no campo e escolha Colar."; }
+};
+
+function atualizarBotao() {
+  const link = $("link").value.trim();
+  $("btnEnviar").disabled = !(cfg.token && video && video.size / 1048576 <= LIMITE_MB && linkOk(link));
+  if (!cfg.token) $("btnEnviar").textContent = "Configure o token em ⚙️ Ajustes";
+  else $("btnEnviar").textContent = "Mandar pra fila";
+}
+
+// ---------- Enviar ----------
+function carimbo() {
+  const d = new Date(), z = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`;
+}
+function extensao(arq) {
+  const nome = (arq.name || "").toLowerCase();
+  if (nome.endsWith(".mov") || arq.type === "video/quicktime") return "mov";
+  return "mp4";
+}
+$("btnEnviar").onclick = async () => {
+  const st = $("status"), barra = $("progresso"), btn = $("btnEnviar");
+  const link = $("link").value.trim(), legenda = $("legenda").value.trim();
+  const item = extrairItemId(link);
+  const base = `videos/${item ? item + "-" : ""}cel-${carimbo()}`;
+  const caminhoVideo = `${base}.${extensao(video)}`;
+  let txt = link + "\n";
+  if (legenda) txt += "legenda: " + legenda.replace(/\r?\n/g, "\\n") + "\n";
+
+  btn.disabled = true; barra.classList.remove("escondido"); barra.value = 0;
+  st.className = "aviso"; st.textContent = "Lendo o vídeo...";
+  try {
+    const b64 = await lerBase64(video);
+    st.textContent = "Enviando o vídeo... (não feche o app)";
+    const corpo = new Blob(['{"encoding":"base64","content":"', b64, '"}'], { type: "application/json" });
+    const shaVideo = await subirBlobGrande(corpo, (f) => { barra.value = Math.round(f * 95); });
+    st.textContent = "Colocando na fila...";
+    const blobTxt = await gh(`/repos/${cfg.repo}/git/blobs`, { method: "POST", body: JSON.stringify({ content: txt, encoding: "utf-8" }) });
+    await commitar([{ path: caminhoVideo, sha: shaVideo }, { path: `${base}.txt`, sha: blobTxt.sha }], "Vídeo novo pelo celular");
+    barra.value = 100;
+    st.className = "aviso ok"; st.textContent = "✅ Na fila! O robô posta no próximo horário (11h ou 19h).";
+    $("link").value = ""; $("legenda").value = ""; $("linkInfo").textContent = "";
+    $("arqCamera").value = ""; $("arqGaleria").value = ""; escolherVideo(null);
+    atualizarFila();
+  } catch (e) {
+    st.className = "aviso erro"; st.textContent = "❌ Não foi: " + e.message;
+  } finally {
+    setTimeout(() => barra.classList.add("escondido"), 1500); atualizarBotao();
+  }
+};
+
+// ---------- Fila ----------
+async function atualizarFila() {
+  const ul = $("fila"), fs = $("filaStatus");
+  fs.className = "aviso escondido";
+  if (!cfg.token) { ul.innerHTML = "<li><span class='nome'>Configure o token em ⚙️ Ajustes.</span></li>"; return; }
+  ul.innerHTML = "<li><span class='nome'>Carregando...</span></li>";
+  try {
+    let itens = [];
+    try { itens = await gh(`/repos/${cfg.repo}/contents/videos?ref=${encodeURIComponent(cfg.branch)}`); }
+    catch (e) { if (e.status !== 404) throw e; }
+    const porNome = Object.fromEntries(itens.map((i) => [i.name, i]));
+    const videos = itens.filter((i) => /\.(mp4|mov)$/i.test(i.name)).sort((a, b) => a.name.localeCompare(b.name));
+    ul.innerHTML = "";
+    if (!videos.length) { ul.innerHTML = "<li><span class='nome'>Fila vazia. O robô está de braços cruzados.</span></li>"; return; }
+    for (const v of videos) {
+      const txt = porNome[v.name.replace(/\.[^.]+$/, ".txt")];
+      const li = document.createElement("li");
+      const nome = document.createElement("span"); nome.className = "nome";
+      nome.textContent = v.name;
+      const sub = document.createElement("small");
+      sub.textContent = `${(v.size / 1048576).toFixed(1)} MB` + (txt ? " · com link" : (/^\d{6,}/.test(v.name) ? "" : " · ⚠️ sem link, o robô vai pular"));
+      nome.appendChild(sub);
+      const del = document.createElement("button"); del.className = "perigo mini"; del.type = "button"; del.textContent = "Apagar";
+      del.onclick = async () => {
+        if (del.dataset.armado !== "1") { del.dataset.armado = "1"; del.textContent = "Certeza?"; setTimeout(() => { del.dataset.armado = ""; del.textContent = "Apagar"; }, 4000); return; }
+        del.disabled = true; del.textContent = "...";
+        try {
+          const lista = [{ path: v.path, sha: null }]; if (txt) lista.push({ path: txt.path, sha: null });
+          await commitar(lista, "Vídeo removido pelo celular"); atualizarFila();
+        } catch (e) { fs.className = "aviso erro"; fs.textContent = "❌ " + e.message; del.disabled = false; del.textContent = "Apagar"; }
+      };
+      li.append(nome, del); ul.appendChild(li);
+    }
+  } catch (e) { ul.innerHTML = ""; fs.className = "aviso erro"; fs.textContent = "❌ " + e.message; }
+}
+$("btnAtualizar").onclick = atualizarFila;
+$("btnPostarAgora").onclick = async () => {
+  const fs = $("filaStatus"), b = $("btnPostarAgora");
+  b.disabled = true; fs.className = "aviso"; fs.textContent = "Chamando o robô...";
+  try {
+    await gh(`/repos/${cfg.repo}/actions/workflows/reels.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: cfg.branch }) });
+    fs.className = "aviso ok"; fs.textContent = "🚀 Robô acordado. Em uns 2 a 5 minutos o Reel aparece.";
+  } catch (e) {
+    fs.className = "aviso erro";
+    fs.textContent = "❌ " + (e.status === 403 ? "o token não tem permissão Actions: Read and write." : e.message);
+  } finally { setTimeout(() => (b.disabled = false), 5000); }
+};
+
+// ---------- Compartilhar da galeria (Android) ----------
+async function lerCompartilhado() {
+  if (!new URLSearchParams(location.search).has("compartilhado") || !("caches" in window)) return;
+  history.replaceState(null, "", location.pathname);
+  const c = await caches.open("compartilhado");
+  const rv = await c.match("video"), rt = await c.match("texto");
+  if (rv) {
+    const blob = await rv.blob();
+    const nome = decodeURIComponent(rv.headers.get("X-Nome") || "video.mp4");
+    escolherVideo(new File([blob], nome, { type: blob.type || "video/mp4" }));
+  }
+  if (rt) { const t = await rt.text(); const l = extrairLink(t); if (l) { $("link").value = l; analisarLink(); } }
+  await c.delete("video"); await c.delete("texto");
+}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!cfg.token) mostrarConfig(true);
+atualizarBotao(); atualizarFila(); lerCompartilhado();
+</script>
+</body>
+</html>
