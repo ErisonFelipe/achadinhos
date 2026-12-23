@@ -93,12 +93,18 @@
   <div id="videoAviso" class="aviso escondido"></div>
 
   <h2 style="margin-top:20px">2. O produto</h2>
-  <label for="link">Link da Shopee (pode colar o texto inteiro do "Compartilhar")</label>
+  <label for="link">Link da Shopee ou da Amazon (pode colar o texto inteiro do "Compartilhar")</label>
   <div class="linha">
     <input type="url" id="link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://s.shopee.com.br/...">
     <button class="sec mini" id="btnColar" type="button">Colar</button>
   </div>
   <div id="linkInfo" class="info"></div>
+
+  <div id="campoNome" class="escondido">
+    <label for="nome">Nome do produto (obrigatório na Amazon)</label>
+    <input type="text" id="nome" maxlength="90" placeholder="Luminária de mesa">
+    <div class="info">Use vídeo gravado por você e não escreva preço nem estrelas na legenda: regra da Amazon. O aviso de Associado o robô coloca sozinho.</div>
+  </div>
 
   <label for="legenda">Legenda (opcional; em branco o robô escreve a dele)</label>
   <textarea id="legenda" placeholder="Achei essa panela e não aguentei..."></textarea>
@@ -249,17 +255,26 @@ function extrairItemId(link) {
   return m ? m[2] : "";
 }
 function linkOk(link) { return /^https?:\/\/([a-z0-9-]+\.)*(shopee\.com\.br|shope\.ee|shp\.ee)(\/|$)/i.test(link); }
+function ehAmazon(link) { return /^https?:\/\/((www\.|m\.)?amazon\.com\.br|amzn\.to|amzn\.com|a\.co|link\.amazon)(\/|$)/i.test(link); }
+function semTagAmazon(link) { return /^https?:\/\/(www\.|m\.)?amazon\.com\.br/i.test(link) && !/[?&]tag=[^&#]+/i.test(link); }
+function linkServe(link) { return ehAmazon(link) ? !semTagAmazon(link) && !!nomeProduto() : linkOk(link); }
+function nomeProduto() { return $("nome").value.trim().replace(/\s+/g, " "); }
 function analisarLink() {
   const bruto = $("link").value.trim(), link = extrairLink(bruto) || bruto;
   if (link !== bruto && link) $("link").value = link;
   const info = $("linkInfo");
+  $("campoNome").classList.toggle("escondido", !ehAmazon(link));
   if (!link) info.textContent = "";
-  else if (!linkOk(link)) info.textContent = "⚠️ Isso não parece um link da Shopee.";
+  else if (semTagAmazon(link)) info.textContent = "❌ Esse link não tem a sua tag de Associado, então não daria comissão. Gere o link pela barra de Associados da Amazon.";
+  else if (/^https?:\/\/a\.co\//i.test(link)) info.textContent = "⚠️ Link a.co costuma ser o de compartilhar comum. Confira se ele foi gerado com a sua conta de Associado.";
+  else if (ehAmazon(link)) info.textContent = "✅ Link da Amazon. Escreva o nome do produto aqui embaixo.";
+  else if (!linkOk(link)) info.textContent = "⚠️ Isso não parece um link da Shopee nem da Amazon.";
   else info.textContent = extrairItemId(link) ? "✅ Produto nº " + extrairItemId(link) : "✅ Link curto: o robô descobre o produto sozinho.";
   atualizarBotao();
 }
 $("link").addEventListener("input", analisarLink);
 $("link").addEventListener("change", analisarLink);
+$("nome").addEventListener("input", atualizarBotao);
 $("btnColar").onclick = async () => {
   try { $("link").value = await navigator.clipboard.readText(); analisarLink(); }
   catch (_) { $("link").focus(); $("linkInfo").textContent = "O celular não deixou colar por aqui. Segure no campo e escolha Colar."; }
@@ -267,7 +282,7 @@ $("btnColar").onclick = async () => {
 
 function atualizarBotao() {
   const link = $("link").value.trim();
-  $("btnEnviar").disabled = !(cfg.token && video && video.size / 1048576 <= LIMITE_MB && linkOk(link));
+  $("btnEnviar").disabled = !(cfg.token && video && video.size / 1048576 <= LIMITE_MB && linkServe(link));
   if (!cfg.token) $("btnEnviar").textContent = "Configure o token em ⚙️ Ajustes";
   else $("btnEnviar").textContent = "Mandar pra fila";
 }
@@ -289,6 +304,7 @@ $("btnEnviar").onclick = async () => {
   const base = `videos/${item ? item + "-" : ""}cel-${carimbo()}`;
   const caminhoVideo = `${base}.${extensao(video)}`;
   let txt = link + "\n";
+  if (ehAmazon(link)) txt += "nome: " + nomeProduto() + "\n";
   if (legenda) txt += "legenda: " + legenda.replace(/\r?\n/g, "\\n") + "\n";
 
   btn.disabled = true; barra.classList.remove("escondido"); barra.value = 0;
@@ -303,7 +319,7 @@ $("btnEnviar").onclick = async () => {
     await commitar([{ path: caminhoVideo, sha: shaVideo }, { path: `${base}.txt`, sha: blobTxt.sha }], "Vídeo novo pelo celular");
     barra.value = 100;
     st.className = "aviso ok"; st.textContent = "✅ Na fila! O robô posta no próximo horário (11h ou 19h).";
-    $("link").value = ""; $("legenda").value = ""; $("linkInfo").textContent = "";
+    $("link").value = ""; $("nome").value = ""; $("legenda").value = ""; $("linkInfo").textContent = ""; $("campoNome").classList.add("escondido");
     $("arqCamera").value = ""; $("arqGaleria").value = ""; escolherVideo(null);
     atualizarFila();
   } catch (e) {
