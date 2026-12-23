@@ -1,6 +1,6 @@
 {
-  "name": "Garimpo da Teté · Enviar vídeo",
-  "short_name": "Enviar vídeo",
+  "name": "Garimpo da Teté · Enviar pro robô",
+  "short_name": "Enviar pro robô",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -18,7 +18,7 @@
       "title": "titulo",
       "text": "texto",
       "url": "link",
-      "files": [{ "name": "video", "accept": ["video/*", ".mp4", ".mov"] }]
+      "files": [{ "name": "video", "accept": ["video/*", "image/*", ".mp4", ".mov"] }]
     }
   }
 }

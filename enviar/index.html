@@ -9,8 +9,8 @@
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Enviar vídeo">
-<title>Garimpo da Teté · Enviar vídeo</title>
+<meta name="apple-mobile-web-app-title" content="Enviar pro robô">
+<title>Garimpo da Teté · Enviar pro robô</title>
 <style>
   :root { --creme:#fbf4ec; --rose:#e8a598; --rose-esc:#c9766a; --dourado:#c79a4b; --texto:#4a3530; --cinza:#8a7a74; }
   * { box-sizing:border-box; }
@@ -39,6 +39,10 @@
               border-radius:12px; padding:18px 8px; font-weight:600; cursor:pointer; text-align:center; }
   .escolher span { font-size:1.6rem; }
   .escolher input { display:none; }
+  .larga { grid-column:1 / -1; }
+  #previaFoto { width:100%; max-height:50vh; object-fit:contain; border-radius:12px; background:#f3e6dd; margin-top:12px; display:block; }
+  .marcar { display:flex; gap:10px; align-items:center; font-weight:500; }
+  .marcar input { width:20px; height:20px; accent-color:var(--rose-esc); }
   video { width:100%; max-height:50vh; border-radius:12px; background:#000; margin-top:12px; }
   .info { font-size:.85rem; color:var(--cinza); margin-top:6px; }
   .aviso { font-size:.85rem; background:#fff4d6; border-radius:10px; padding:10px; margin-top:10px; }
@@ -59,7 +63,7 @@
 <body>
 <header>
   <img src="icone-192.png" alt="">
-  <div><h1>Enviar vídeo pro robô</h1><small>Garimpo da Teté</small></div>
+  <div><h1>Enviar pro robô</h1><small>Garimpo da Teté</small></div>
   <button class="sec mini" id="btnConfig" type="button">⚙️ Ajustes</button>
 </header>
 
@@ -81,13 +85,18 @@
 
 <!-- Envio -->
 <section class="card" id="telaEnvio">
-  <h2>1. O vídeo</h2>
+  <h2>1. Vídeo ou foto</h2>
   <div class="botoes">
-    <label class="escolher"><span>🎥</span>Gravar agora
+    <label class="escolher"><span>🎥</span>Gravar vídeo
       <input type="file" id="arqCamera" accept="video/*" capture="environment"></label>
-    <label class="escolher"><span>🖼️</span>Da galeria
-      <input type="file" id="arqGaleria" accept="video/*"></label>
+    <label class="escolher"><span>📷</span>Tirar foto
+      <input type="file" id="arqFoto" accept="image/*" capture="environment"></label>
+    <label class="escolher larga"><span>🖼️</span>Da galeria (vídeo ou foto)
+      <input type="file" id="arqGaleria" accept="video/*,image/*"></label>
   </div>
+  <div class="info">Da Shopee dá para mandar só o link: o robô usa a foto de lá.</div>
+  <img id="previaFoto" class="escondido" alt="Foto escolhida">
+  <label id="campoMoldura" class="marcar escondido"><input type="checkbox" id="moldura" checked> Colocar a moldura do Garimpo na foto</label>
   <video id="previa" class="escondido" controls playsinline muted></video>
   <div id="videoInfo" class="info"></div>
   <div id="videoAviso" class="aviso escondido"></div>
@@ -103,7 +112,7 @@
   <div id="campoNome" class="escondido">
     <label for="nome">Nome do produto (obrigatório na Amazon)</label>
     <input type="text" id="nome" maxlength="90" placeholder="Luminária de mesa">
-    <div class="info">Use vídeo gravado por você e não escreva preço nem estrelas na legenda: regra da Amazon. O aviso de Associado o robô coloca sozinho.</div>
+    <div class="info">Use vídeo ou foto feitos por você (não a foto do site) e não escreva preço nem estrelas na legenda: regra da Amazon. O aviso de Associado o robô coloca sozinho.</div>
   </div>
 
   <label for="legenda">Legenda (opcional; em branco o robô escreve a dele)</label>
@@ -118,9 +127,10 @@
 <section class="card">
   <div class="linha"><h2 style="margin:0">Fila do robô</h2>
     <button class="sec mini" id="btnAtualizar" type="button">↻ Atualizar</button></div>
-  <div class="info">O robô posta 1 vídeo às 11h e 19h e apaga da fila.</div>
+  <div class="info">Vídeos saem às 11h e 19h. Anúncios com foto ou só link saem às 9h, 12h, 15h, 18h e 21h, no lugar da oferta automática. Um por vez.</div>
   <ul id="fila" style="margin-top:8px"></ul>
-  <button class="sec" id="btnPostarAgora" type="button" style="width:100%;margin-top:12px">🚀 Postar o próximo agora</button>
+  <button class="sec escondido" id="btnPostarAgora" type="button" style="width:100%;margin-top:12px">🚀 Postar o próximo vídeo agora</button>
+  <button class="sec escondido" id="btnAnuncioAgora" type="button" style="width:100%;margin-top:12px">🚀 Postar o próximo anúncio agora</button>
   <div id="filaStatus" class="aviso escondido"></div>
 </section>
 
@@ -198,7 +208,7 @@ function lerBase64(arquivo) {
   return new Promise((ok, falha) => {
     const fr = new FileReader();
     fr.onload = () => ok(String(fr.result).split(",", 2)[1] || "");
-    fr.onerror = () => falha(new Error("não consegui ler o vídeo do celular."));
+    fr.onerror = () => falha(new Error("não consegui ler o arquivo do celular."));
     fr.readAsDataURL(arquivo);
   });
 }
@@ -224,6 +234,36 @@ async function commitar(arquivos, mensagem) {
 
 // ---------- Vídeo ----------
 let video = null;
+let foto = null;
+async function escolherArquivo(arquivo) {
+  const ehFoto = arquivo && (/^image\//.test(arquivo.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(arquivo.name || ""));
+  if (!ehFoto) { escolherFoto(null); escolherVideo(arquivo); return; }
+  escolherVideo(null);
+  $("videoInfo").textContent = "Preparando a foto...";
+  try { escolherFoto(await prepararFoto(arquivo)); }
+  catch (_) { escolherFoto(null); $("videoInfo").textContent = ""; avisar($("videoAviso"), "❌ Não consegui abrir essa foto. Tente outra, ou tire um print dela e mande o print.", true); }
+}
+// Vira JPEG de no máximo 1600 px: leve para enviar e em formato que o Instagram aceita
+async function prepararFoto(arquivo) {
+  const img = new Image(), url = URL.createObjectURL(arquivo);
+  try {
+    img.src = url; await img.decode();
+    const f = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * f); c.height = Math.round(img.naturalHeight * f);
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.9));
+    if (!blob) throw new Error("foto");
+    return blob;
+  } finally { URL.revokeObjectURL(url); }
+}
+function escolherFoto(blob) {
+  foto = blob;
+  $("previaFoto").classList.toggle("escondido", !blob); $("campoMoldura").classList.toggle("escondido", !blob);
+  if (blob) { $("previaFoto").src = URL.createObjectURL(blob); $("videoInfo").textContent = `Foto · ${(blob.size / 1048576).toFixed(1)} MB`; }
+  atualizarBotao();
+}
 function escolherVideo(arquivo) {
   video = arquivo || null;
   const p = $("previa"), av = $("videoAviso");
@@ -242,8 +282,8 @@ function escolherVideo(arquivo) {
   atualizarBotao();
 }
 function avisar(el, texto, erro) { el.className = "aviso" + (erro ? " erro" : ""); el.textContent = (el.textContent && !el.classList.contains("escondido") ? el.textContent + "\n" : "") + texto; }
-$("arqCamera").onchange = (e) => escolherVideo(e.target.files[0]);
-$("arqGaleria").onchange = (e) => escolherVideo(e.target.files[0]);
+for (const id of ["arqCamera", "arqFoto", "arqGaleria"])
+  $(id).onchange = (e) => { const a = e.target.files[0]; e.target.value = ""; if (a) escolherArquivo(a); };
 
 // ---------- Link ----------
 function extrairLink(texto) {
@@ -282,8 +322,10 @@ $("btnColar").onclick = async () => {
 
 function atualizarBotao() {
   const link = $("link").value.trim();
-  $("btnEnviar").disabled = !(cfg.token && video && video.size / 1048576 <= LIMITE_MB && linkServe(link));
+  const temMidia = video ? video.size / 1048576 <= LIMITE_MB : (foto || !ehAmazon(link));
+  $("btnEnviar").disabled = !(cfg.token && temMidia && linkServe(link));
   if (!cfg.token) $("btnEnviar").textContent = "Configure o token em ⚙️ Ajustes";
+  else if (!video && !foto && link && linkServe(link)) $("btnEnviar").textContent = ehAmazon(link) ? "Falta a foto ou o vídeo" : "Mandar só o link pra fila";
   else $("btnEnviar").textContent = "Mandar pra fila";
 }
 
@@ -301,26 +343,33 @@ $("btnEnviar").onclick = async () => {
   const st = $("status"), barra = $("progresso"), btn = $("btnEnviar");
   const link = $("link").value.trim(), legenda = $("legenda").value.trim();
   const item = extrairItemId(link);
-  const base = `videos/${item ? item + "-" : ""}cel-${carimbo()}`;
-  const caminhoVideo = `${base}.${extensao(video)}`;
+  const ehVideo = !!video, arquivo = video || foto;
+  const base = `${ehVideo ? "videos" : "anuncios"}/${item ? item + "-" : ""}cel-${carimbo()}`;
   let txt = link + "\n";
   if (ehAmazon(link)) txt += "nome: " + nomeProduto() + "\n";
   if (legenda) txt += "legenda: " + legenda.replace(/\r?\n/g, "\\n") + "\n";
 
+  if (foto && !$("moldura").checked) txt += "moldura: nao\n";
+
   btn.disabled = true; barra.classList.remove("escondido"); barra.value = 0;
-  st.className = "aviso"; st.textContent = "Lendo o vídeo...";
+  st.className = "aviso"; st.textContent = "Preparando...";
   try {
-    const b64 = await lerBase64(video);
-    st.textContent = "Enviando o vídeo... (não feche o app)";
-    const corpo = new Blob(['{"encoding":"base64","content":"', b64, '"}'], { type: "application/json" });
-    const shaVideo = await subirBlobGrande(corpo, (f) => { barra.value = Math.round(f * 95); });
+    const itens = [];
+    if (arquivo) {
+      const b64 = await lerBase64(arquivo);
+      st.textContent = `Enviando ${ehVideo ? "o vídeo" : "a foto"}... (não feche o app)`;
+      const corpo = new Blob(['{"encoding":"base64","content":"', b64, '"}'], { type: "application/json" });
+      const sha = await subirBlobGrande(corpo, (f) => { barra.value = Math.round(f * 95); });
+      itens.push({ path: `${base}.${ehVideo ? extensao(video) : "jpg"}`, sha });
+    }
     st.textContent = "Colocando na fila...";
     const blobTxt = await gh(`/repos/${cfg.repo}/git/blobs`, { method: "POST", body: JSON.stringify({ content: txt, encoding: "utf-8" }) });
-    await commitar([{ path: caminhoVideo, sha: shaVideo }, { path: `${base}.txt`, sha: blobTxt.sha }], "Vídeo novo pelo celular");
+    itens.push({ path: `${base}.txt`, sha: blobTxt.sha });
+    await commitar(itens, ehVideo ? "Vídeo novo pelo celular" : "Anúncio novo pelo celular");
     barra.value = 100;
-    st.className = "aviso ok"; st.textContent = "✅ Na fila! O robô posta no próximo horário (11h ou 19h).";
+    st.className = "aviso ok"; st.textContent = "✅ Na fila! O robô posta no próximo horário" + (ehVideo ? " (11h ou 19h)." : " (9h, 12h, 15h, 18h ou 21h).");
     $("link").value = ""; $("nome").value = ""; $("legenda").value = ""; $("linkInfo").textContent = ""; $("campoNome").classList.add("escondido");
-    $("arqCamera").value = ""; $("arqGaleria").value = ""; escolherVideo(null);
+    $("moldura").checked = true; escolherFoto(null); escolherVideo(null);
     atualizarFila();
   } catch (e) {
     st.className = "aviso erro"; st.textContent = "❌ Não foi: " + e.message;
@@ -336,28 +385,39 @@ async function atualizarFila() {
   if (!cfg.token) { ul.innerHTML = "<li><span class='nome'>Configure o token em ⚙️ Ajustes.</span></li>"; return; }
   ul.innerHTML = "<li><span class='nome'>Carregando...</span></li>";
   try {
-    let itens = [];
-    try { itens = await gh(`/repos/${cfg.repo}/contents/videos?ref=${encodeURIComponent(cfg.branch)}`); }
-    catch (e) { if (e.status !== 404) throw e; }
-    const porNome = Object.fromEntries(itens.map((i) => [i.name, i]));
-    const videos = itens.filter((i) => /\.(mp4|mov)$/i.test(i.name)).sort((a, b) => a.name.localeCompare(b.name));
+    const listar = async (pasta) => {
+      try { return await gh(`/repos/${cfg.repo}/contents/${pasta}?ref=${encodeURIComponent(cfg.branch)}`); }
+      catch (e) { if (e.status !== 404) throw e; return []; }
+    };
+    const [arqVideos, arqAnuncios] = await Promise.all([listar("videos"), listar("anuncios")]);
+    const semExt = (n) => n.replace(/\.[^.]+$/, ""), semId = (n) => n.replace(/^\d{6,}-/, "");
+    const videos = arqVideos.filter((i) => /\.(mp4|mov)$/i.test(i.name)).sort((a, b) => a.name.localeCompare(b.name))
+      .map((v) => ({ principal: v, txt: arqVideos.find((t) => t.name === semExt(v.name) + ".txt"), icone: "🎬",
+                     detalhe: `vídeo · ${(v.size / 1048576).toFixed(1)} MB` }));
+    const anuncios = arqAnuncios.filter((i) => /\.txt$/.test(i.name) && i.name !== "LEIA-ME.txt")
+      .sort((a, b) => semId(a.name).localeCompare(semId(b.name)))
+      .map((t) => { const f = arqAnuncios.find((i) => i !== t && semExt(i.name) === semExt(t.name));
+                    return { principal: t, extra: f, txt: t, icone: f ? "📷" : "🔗", detalhe: f ? "foto" : "só o link" }; });
+    $("btnPostarAgora").classList.toggle("escondido", !videos.length);
+    $("btnAnuncioAgora").classList.toggle("escondido", !anuncios.length);
+    const fila = [...videos, ...anuncios];
     ul.innerHTML = "";
-    if (!videos.length) { ul.innerHTML = "<li><span class='nome'>Fila vazia. O robô está de braços cruzados.</span></li>"; return; }
-    for (const v of videos) {
-      const txt = porNome[v.name.replace(/\.[^.]+$/, ".txt")];
+    if (!fila.length) { ul.innerHTML = "<li><span class='nome'>Fila vazia. O robô só vai postar as ofertas automáticas.</span></li>"; return; }
+    for (const item of fila) {
+      const v = item.principal, txt = item.txt;
       const li = document.createElement("li");
       const nome = document.createElement("span"); nome.className = "nome";
-      nome.textContent = v.name;
+      nome.textContent = `${item.icone} ${semExt(v.name)}`;
       const sub = document.createElement("small");
-      sub.textContent = `${(v.size / 1048576).toFixed(1)} MB` + (txt ? " · com link" : (/^\d{6,}/.test(v.name) ? "" : " · ⚠️ sem link, o robô vai pular"));
+      sub.textContent = item.detalhe + (item.principal === txt ? "" : txt ? " · com link" : (/^\d{6,}/.test(v.name) ? "" : " · ⚠️ sem link, o robô vai pular"));
       nome.appendChild(sub);
       const del = document.createElement("button"); del.className = "perigo mini"; del.type = "button"; del.textContent = "Apagar";
       del.onclick = async () => {
         if (del.dataset.armado !== "1") { del.dataset.armado = "1"; del.textContent = "Certeza?"; setTimeout(() => { del.dataset.armado = ""; del.textContent = "Apagar"; }, 4000); return; }
         del.disabled = true; del.textContent = "...";
         try {
-          const lista = [{ path: v.path, sha: null }]; if (txt) lista.push({ path: txt.path, sha: null });
-          await commitar(lista, "Vídeo removido pelo celular"); atualizarFila();
+          const caminhos = new Set([v, txt, item.extra].filter(Boolean).map((i) => i.path));
+          await commitar([...caminhos].map((path) => ({ path, sha: null })), "Removido da fila pelo celular"); atualizarFila();
         } catch (e) { fs.className = "aviso erro"; fs.textContent = "❌ " + e.message; del.disabled = false; del.textContent = "Apagar"; }
       };
       li.append(nome, del); ul.appendChild(li);
@@ -365,17 +425,19 @@ async function atualizarFila() {
   } catch (e) { ul.innerHTML = ""; fs.className = "aviso erro"; fs.textContent = "❌ " + e.message; }
 }
 $("btnAtualizar").onclick = atualizarFila;
-$("btnPostarAgora").onclick = async () => {
-  const fs = $("filaStatus"), b = $("btnPostarAgora");
-  b.disabled = true; fs.className = "aviso"; fs.textContent = "Chamando o robô...";
+async function postarAgora(botao, workflow, oque) {
+  const fs = $("filaStatus");
+  botao.disabled = true; fs.className = "aviso"; fs.textContent = "Chamando o robô...";
   try {
-    await gh(`/repos/${cfg.repo}/actions/workflows/reels.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: cfg.branch }) });
-    fs.className = "aviso ok"; fs.textContent = "🚀 Robô acordado. Em uns 2 a 5 minutos o Reel aparece.";
+    await gh(`/repos/${cfg.repo}/actions/workflows/${workflow}/dispatches`, { method: "POST", body: JSON.stringify({ ref: cfg.branch }) });
+    fs.className = "aviso ok"; fs.textContent = `🚀 Robô acordado. Em uns 2 a 5 minutos ${oque} aparece. Um toque só basta: outro toque posta mais um.`;
   } catch (e) {
     fs.className = "aviso erro";
     fs.textContent = "❌ " + (e.status === 403 ? "o token não tem permissão Actions: Read and write." : e.message);
-  } finally { setTimeout(() => (b.disabled = false), 5000); }
-};
+  } finally { setTimeout(() => (botao.disabled = false), 60000); }
+}
+$("btnPostarAgora").onclick = (e) => postarAgora(e.currentTarget, "reels.yml", "o Reel");
+$("btnAnuncioAgora").onclick = (e) => postarAgora(e.currentTarget, "postar.yml", "o anúncio");
 
 // ---------- Compartilhar da galeria (Android) ----------
 async function lerCompartilhado() {
@@ -386,7 +448,7 @@ async function lerCompartilhado() {
   if (rv) {
     const blob = await rv.blob();
     const nome = decodeURIComponent(rv.headers.get("X-Nome") || "video.mp4");
-    escolherVideo(new File([blob], nome, { type: blob.type || "video/mp4" }));
+    await escolherArquivo(new File([blob], nome, { type: blob.type || "video/mp4" }));
   }
   if (rt) { const t = await rt.text(); const l = extrairLink(t); if (l) { $("link").value = l; analisarLink(); } }
   await c.delete("video"); await c.delete("texto");

@@ -1,4 +1,4 @@
-// Service worker mínimo: deixa instalar o app e recebe vídeos do "Compartilhar" do Android.
+// Service worker mínimo: deixa instalar o app e recebe vídeos e fotos do "Compartilhar" do Android.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
