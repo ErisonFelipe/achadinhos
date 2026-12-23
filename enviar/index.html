@@ -241,7 +241,7 @@ async function escolherArquivo(arquivo) {
   escolherVideo(null);
   $("videoInfo").textContent = "Preparando a foto...";
   try { escolherFoto(await prepararFoto(arquivo)); }
-  catch (_) { escolherFoto(null); avisar($("videoAviso"), "❌ Não consegui abrir essa foto. Tente outra, ou tire um print dela e mande o print.", true); }
+  catch (_) { escolherFoto(null); $("videoInfo").textContent = ""; avisar($("videoAviso"), "❌ Não consegui abrir essa foto. Tente outra, ou tire um print dela e mande o print.", true); }
 }
 // Vira JPEG de no máximo 1600 px: leve para enviar e em formato que o Instagram aceita
 async function prepararFoto(arquivo) {
