@@ -18,6 +18,7 @@
   .card{position:relative;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;
         border:2px solid #f3d2c3;box-shadow:0 4px 12px #c9705a22}
   .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+  .card img.semfoto{object-fit:contain;padding:16px;box-sizing:border-box;background:var(--creme)}
   .num{position:absolute;top:8px;left:8px;background:var(--marrom);color:#fff;font-weight:700;padding:3px 10px;border-radius:999px}
   .off{position:absolute;top:8px;right:8px;background:var(--ouro);color:var(--marrom);font-weight:700;padding:3px 10px;border-radius:999px;border:2px solid var(--marrom)}
   .info{padding:8px 10px 12px} .info p{margin:0 0 6px;font-size:13px;line-height:1.3;height:3.9em;overflow:hidden;color:#5a3a33}
@@ -28,6 +29,11 @@
 <header><img src="logo.png" alt="Garimpo da Teté"><p>Digite o número que apareceu no post 👇</p></header>
 <input id="busca" type="search" inputmode="numeric" placeholder="Ex.: 12">
 <main>
+    <a class="card" href="https://www.amazon.com.br/Ventilador-Coluna-Brit%C3%A2nia-40cm-BVC41A/dp/B0GKQQ33PN?pf_rd_p=07f35263-eb8b-4e32-8385-7c0325c5cb81&amp;pf_rd_r=J5W1ADG6FKYYCWESNF05&amp;sr=1-3-ac239110-59cd-4f66-9c56-95bcbbecf17a&amp;ufe=app_do%3Aamzn1.fos.2cac4462-e4ae-4f90-bce2-96d9085be8be&amp;th=1&amp;linkCode=ll2&amp;tag=garimpodatete-20&amp;linkId=83a021253002d14411fef84927dd8599&amp;ref_=as_li_ss_tl" target="_blank" rel="noopener" data-n="33">
+      <span class="num">#33</span>
+      <img class="semfoto" src="logo.png" alt="" loading="lazy">
+      <div class="info"><p>Ventilador de Coluna Britânia 6 Pás de 40cm 160W BVC41A 127V</p><span class="btn">🛒 Ver na Amazon</span></div>
+    </a>
     <a class="card" href="https://br.shp.ee/h6c4aMpE" target="_blank" rel="noopener" data-n="32">
       <span class="num">#32</span><span class="off">43% OFF</span>
       <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mt6o8hp40lc437" alt="" loading="lazy">
@@ -189,11 +195,11 @@
       <div class="info"><p>Fone Bluetooth 5.3 Original  Cancelamento de Ruído + Bateria 30h À Prova D’Água</p><strong>R$ 115,00</strong><span class="btn">🛒 Ver na Shopee</span></div>
     </a>
 </main>
-<footer>Atualizado em 22/12/2026 17:08. Links de afiliado: posso receber comissão pelas compras, sem custo extra para você.</footer>
+<footer>Atualizado em 23/12/2026 09:44. Links de afiliado: posso receber comissão pelas compras, sem custo extra para você. Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.</footer>
 <script>
   document.getElementById("busca").addEventListener("input", e => {
     const q = e.target.value.replace(/\D/g, "");
-    document.querySelectorAll(".card").forEach(c => c.style.display = !q || c.dataset.n === q ? "" : "none");
+    document.querySelectorAll(".card").forEach(c => c.style.display = !q || c.dataset.n.split(" ").includes(q) ? "" : "none");
   });
 </script>
 </body></html>
