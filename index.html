@@ -49,6 +49,9 @@
   .card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--linho)}
   .card img.semfoto{object-fit:contain;padding:18%}
   .num,.off{position:absolute;top:10px;padding:3px 11px;border-radius:999px;font:600 15px/1.45 Fredoka,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .foto{position:relative;display:block}
+  .selo{position:absolute;left:10px;bottom:10px;padding:3px 11px;border-radius:999px;color:#fff;font:600 14px/1.45 Fredoka,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  .shopee{background:#d73211} .amazon{background:#232f3e}
   .num{left:10px;background:var(--cacau);color:#fff}
   .off{right:10px;background:var(--mel);color:#5a3b2e}
   .info{display:flex;flex-direction:column;flex:1;padding:14px}
@@ -65,7 +68,7 @@
     main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px 32px} #aviso{padding:0 16px;margin:10px auto 12px}
     nav{gap:8px;padding:8px 16px} nav button{padding:0 15px;font-size:15px}
     .info{padding:10px} .nome{font-size:14px} .preco{font-size:19px} .preco.loja{font-size:14px} .btn{font-size:15px}
-    .num,.off{top:8px;font-size:13px;padding:2px 9px} .num{left:8px} .off{right:8px}
+    .num,.off{top:8px;font-size:13px;padding:2px 9px} .num{left:8px} .off{right:8px} .selo{left:8px;bottom:8px;font-size:13px;padding:2px 9px}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
 </style></head><body>
@@ -75,12 +78,11 @@
   <button><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>Buscar</button>
 </form>
 <nav aria-label="Categorias">
-  <button type="button" data-cat="" aria-pressed="true">Todos <small>50</small></button>
+  <button type="button" data-cat="" aria-pressed="true">Todos <small>51</small></button>
   <button type="button" data-cat="cozinha" aria-pressed="false">Cozinha <small>21</small></button>
-  <button type="button" data-cat="casa" aria-pressed="false">Casa e decoração <small>12</small></button>
-  <button type="button" data-cat="moda" aria-pressed="false">Moda <small>6</small></button>
+  <button type="button" data-cat="casa" aria-pressed="false">Casa e decoração <small>13</small></button>
+  <button type="button" data-cat="moda" aria-pressed="false">Moda <small>7</small></button>
   <button type="button" data-cat="eletronicos" aria-pressed="false">Eletrônicos <small>10</small></button>
-  <button type="button" data-cat="outros" aria-pressed="false">Outros <small>1</small></button>
 </nav>
 <section id="aviso" aria-live="polite">
   <h2 id="titulo">Últimos achadinhos</h2>
@@ -88,208 +90,212 @@
   <button id="todos" type="button" hidden>Ver todos os achadinhos</button>
 </section>
 <main>
-  <a class="card" href="https://www.amazon.com.br/Condicionado-Port%C3%A1til-Haier-12000-HMPF-12FC1NBP/dp/B07HHSYDH5?pf_rd_r=X7X1VMJHH33VT2Z6PN3Z&amp;pf_rd_p=de19b6d5-d294-491c-bd3e-1c7524e1a0c2&amp;sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&amp;linkCode=ll2&amp;tag=garimpodatete-20&amp;linkId=364dd36b443b1633b25a151e30cef07d&amp;ref_=as_li_ss_tl" target="_blank" rel="noopener" data-n="48" data-cat="outros">
-    <img src="https://erisonfelipe.github.io/achadinhos/posts/48-cel-20261223-144713.jpg" alt="" loading="lazy"><span class="num">#48</span>
+  <a class="card" href="https://s.shopee.com.br/3B9zCszmaa" target="_blank" rel="noopener" data-n="49" data-cat="moda">
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mk3y3xe6iwox69" alt="" loading="lazy"><span class="num">#49</span><span class="off">-28%</span><span class="selo shopee">Shopee</span></span>
+    <span class="info"><span class="nome">Kit 3 Polo Italiana texturizada sem botão, manga slim Camisa Polo Masculino Luxo</span><span class="preco">R$ 139,90</span><span class="btn">Ver na Shopee</span></span>
+  </a>
+  <a class="card" href="https://www.amazon.com.br/Condicionado-Port%C3%A1til-Haier-12000-HMPF-12FC1NBP/dp/B07HHSYDH5?pf_rd_r=X7X1VMJHH33VT2Z6PN3Z&amp;pf_rd_p=de19b6d5-d294-491c-bd3e-1c7524e1a0c2&amp;sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&amp;linkCode=ll2&amp;tag=garimpodatete-20&amp;linkId=364dd36b443b1633b25a151e30cef07d&amp;ref_=as_li_ss_tl" target="_blank" rel="noopener" data-n="48" data-cat="casa">
+    <span class="foto"><img src="https://erisonfelipe.github.io/achadinhos/posts/48-cel-20261223-144713.jpg" alt="" loading="lazy"><span class="num">#48</span><span class="selo amazon">Amazon</span></span>
     <span class="info"><span class="nome">Ar Condicionado Portátil Haier 12000 BTUs Frio 110V R32 HMPF-12FC1NBP</span><span class="preco loja">Ver preço na loja</span><span class="btn">Ver na Amazon</span></span>
   </a>
   <a class="card" href="https://link.amazon/B0c1jpTTi" target="_blank" rel="noopener" data-n="47" data-cat="cozinha">
-    <img src="https://erisonfelipe.github.io/achadinhos/posts/47-cel-20261223-142922.jpg" alt="" loading="lazy"><span class="num">#47</span>
+    <span class="foto"><img src="https://erisonfelipe.github.io/achadinhos/posts/47-cel-20261223-142922.jpg" alt="" loading="lazy"><span class="num">#47</span><span class="selo amazon">Amazon</span></span>
     <span class="info"><span class="nome">Mixer Power Inox 3 em 1 600W Elgin Lunar 110V - Mixer, triturador e batedor</span><span class="preco loja">Ver preço na loja</span><span class="btn">Ver na Amazon</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/4VfIF2KhvC" target="_blank" rel="noopener" data-n="46" data-cat="moda">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820ll-mmila337jo5c94" alt="" loading="lazy"><span class="num">#46</span><span class="off">-46%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820ll-mmila337jo5c94" alt="" loading="lazy"><span class="num">#46</span><span class="off">-46%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Blusa Feminina Gola Alta Assimétrica  Frente Única Com Renda Bata sofisticada Elegante Ten</span><span class="preco">R$ 38,00</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/80FDrV1wFD" target="_blank" rel="noopener" data-n="45" data-cat="moda">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820l5-mozjaszsyqrke6" alt="" loading="lazy"><span class="num">#45</span><span class="off">-55%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820l5-mozjaszsyqrke6" alt="" loading="lazy"><span class="num">#45</span><span class="off">-55%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Maiô Body Feminino Moda Praia Decote Nó Bojo Forrado De Banho Alça Regulável Biquíni</span><span class="preco">R$ 67,70</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/LpizpeUac" target="_blank" rel="noopener" data-n="44" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820li-mw60hil26whub8" alt="" loading="lazy"><span class="num">#44</span><span class="off">-30%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820li-mw60hil26whub8" alt="" loading="lazy"><span class="num">#44</span><span class="off">-30%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Kit 6 Potes Com Tampa e Trava 2,2L Alto Cinza Freezer E Microondas Marmitas Fitness Giotto</span><span class="preco">R$ 49,97</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/1CtLCyugW" target="_blank" rel="noopener" data-n="43" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820mh-mneprgodvwn5c2" alt="" loading="lazy"><span class="num">#43</span><span class="off">-55%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820mh-mneprgodvwn5c2" alt="" loading="lazy"><span class="num">#43</span><span class="off">-55%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Penteadeira Suspensa com Gaveta Multifuncional Organizadora Maquiagens</span><span class="preco">R$ 63,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/3LTKqtP9I1" target="_blank" rel="noopener" data-n="41" data-cat="moda">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820ly-mrklwegrgq9x5d" alt="" loading="lazy"><span class="num">#41</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820ly-mrklwegrgq9x5d" alt="" loading="lazy"><span class="num">#41</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Blusa Feminina Cropped Top Halter Frente Única Costas Nua Suplex</span><span class="preco">R$ 39,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/3LTJhFxb2L" target="_blank" rel="noopener" data-n="40" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mukulk71og01f0" alt="" loading="lazy"><span class="num">#40</span><span class="off">-38%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lp-mukulk71og01f0" alt="" loading="lazy"><span class="num">#40</span><span class="off">-38%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Kit 10 Placas 3D Tijolo Branco Adesivo Autocolante Decoração Quarto Sala Banheiro</span><span class="preco">R$ 55,49</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/2gDe3fRgdx" target="_blank" rel="noopener" data-n="39" data-cat="moda">
-    <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfmssmrr7j7r98" alt="" loading="lazy"><span class="num">#39</span><span class="off">-15%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfmssmrr7j7r98" alt="" loading="lazy"><span class="num">#39</span><span class="off">-15%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Conjunto Cropped Tomara que Caia + Saia Midi Fenda</span><span class="preco">R$ 43,33</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/qlzakcaZd" target="_blank" rel="noopener" data-n="38" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-822wz-mofgh74zvzex31" alt="" loading="lazy"><span class="num">#38</span><span class="off">-34%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-822wz-mofgh74zvzex31" alt="" loading="lazy"><span class="num">#38</span><span class="off">-34%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">10 Unidades de  Marmitas 750ml Travas Laterais hermeticas Livres de BPA Alimentos organiza</span><span class="preco">R$ 32,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/5VXr0YzJeu" target="_blank" rel="noopener" data-n="37" data-cat="moda">
-    <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mf8xadwk2a6fb8" alt="" loading="lazy"><span class="num">#37</span><span class="off">-24%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mf8xadwk2a6fb8" alt="" loading="lazy"><span class="num">#37</span><span class="off">-24%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Blusa Feminina Gola Polo Básica Premium – Conforto e Estilo Casual</span><span class="preco">R$ 37,99</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/2qWzda21Cp" target="_blank" rel="noopener" data-n="36" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-82592-murykx9evf2f60" alt="" loading="lazy"><span class="num">#36</span><span class="off">-41%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-82592-murykx9evf2f60" alt="" loading="lazy"><span class="num">#36</span><span class="off">-41%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Kit Jogo De Panelas Brasilia 8 Peças Antiaderente Teflon</span><span class="preco">R$ 130,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/1gL2FR6SZg" target="_blank" rel="noopener" data-n="35" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mwsw7w94z3eoc0" alt="" loading="lazy"><span class="num">#35</span><span class="off">-12%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lm-mwsw7w94z3eoc0" alt="" loading="lazy"><span class="num">#35</span><span class="off">-12%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Panela de Pressão Alegrete 4,5 e 3 Litros Fechamento Externo Antiaderente Cinza Vermelha M</span><span class="preco">R$ 134,98</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/AAJgZ8hYBs" target="_blank" rel="noopener" data-n="34" data-cat="moda">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lf-msk80zc2xjpg6c" alt="" loading="lazy"><span class="num">#34</span><span class="off">-24%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lf-msk80zc2xjpg6c" alt="" loading="lazy"><span class="num">#34</span><span class="off">-24%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Scarpin Feminino Shekinah Bico Fino Salto Bloco Grosso Noiva Casamento</span><span class="preco">R$ 79,99</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/4VfDcdvfoz" target="_blank" rel="noopener" data-n="33" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820ly-mvolsz83m70i42" alt="" loading="lazy"><span class="num">#33</span><span class="off">-48%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820ly-mvolsz83m70i42" alt="" loading="lazy"><span class="num">#33</span><span class="off">-48%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo de Panelas 8 Peças Marfim decorado Antiaderente Teflon Premium 5 Camadas com Tampa de</span><span class="preco">R$ 154,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://www.amazon.com.br/Ventilador-Coluna-Brit%C3%A2nia-40cm-BVC41A/dp/B0GKQQ33PN?pf_rd_p=07f35263-eb8b-4e32-8385-7c0325c5cb81&amp;pf_rd_r=J5W1ADG6FKYYCWESNF05&amp;sr=1-3-ac239110-59cd-4f66-9c56-95bcbbecf17a&amp;ufe=app_do%3Aamzn1.fos.2cac4462-e4ae-4f90-bce2-96d9085be8be&amp;th=1&amp;linkCode=ll2&amp;tag=garimpodatete-20&amp;linkId=83a021253002d14411fef84927dd8599&amp;ref_=as_li_ss_tl" target="_blank" rel="noopener" data-n="33" data-cat="casa">
-    <img class="semfoto" src="logo.png" alt="" loading="lazy"><span class="num">#33</span>
+    <span class="foto"><img class="semfoto" src="logo.png" alt="" loading="lazy"><span class="num">#33</span><span class="selo amazon">Amazon</span></span>
     <span class="info"><span class="nome">Ventilador de Coluna Britânia 6 Pás de 40cm 160W BVC41A 127V</span><span class="preco loja">Ver preço na loja</span><span class="btn">Ver na Amazon</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/5AuuPrt8T3" target="_blank" rel="noopener" data-n="32" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820le-mo9nab0ho2klbf" alt="" loading="lazy"><span class="num">#32</span><span class="off">-26%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mo9nab0ho2klbf" alt="" loading="lazy"><span class="num">#32</span><span class="off">-26%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Panela De Pressão Fechamento Externo Antiaderente 4,5L Nacional</span><span class="preco">R$ 138,96</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://br.shp.ee/h6c4aMpE" target="_blank" rel="noopener" data-n="32" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mt6o8hp40lc437" alt="" loading="lazy"><span class="num">#32</span><span class="off">-43%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lk-mt6o8hp40lc437" alt="" loading="lazy"><span class="num">#32</span><span class="off">-43%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Cômoda Miami 5 Gavetas 1 Porta Sapateira Organizadora Quarto Moderno Branco Off White - Bl</span><span class="preco">R$ 287,75</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://br.shp.ee/Y4qFunWw" target="_blank" rel="noopener" data-n="31" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mvhly1re4phd9d" alt="" loading="lazy"><span class="num">#31</span><span class="off">-8%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m0-mvhly1re4phd9d" alt="" loading="lazy"><span class="num">#31</span><span class="off">-8%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Controle Sem Fio Para PS4 Joystick Bluetooth Recarregável Compatível com PC TV e Celular</span><span class="preco">R$ 71,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/W99w7x0ff" target="_blank" rel="noopener" data-n="30" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mt6o8hp40lc437" alt="" loading="lazy"><span class="num">#30</span><span class="off">-43%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lk-mt6o8hp40lc437" alt="" loading="lazy"><span class="num">#30</span><span class="off">-43%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Cômoda Miami 5 Gavetas 1 Porta Sapateira Organizadora Quarto Moderno Branco Off White - Bl</span><span class="preco">R$ 287,75</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://br.shp.ee/T1L5NCkf" target="_blank" rel="noopener" data-n="29" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lj-mvhu54mlmr5v0c" alt="" loading="lazy"><span class="num">#29</span><span class="off">-51%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lj-mvhu54mlmr5v0c" alt="" loading="lazy"><span class="num">#29</span><span class="off">-51%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Kit Potes de Vidro Herméticos Tampa Bambu para Mantimentos Grãos Café Resistente Zelvi - J</span><span class="preco">R$ 72,99</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/4qI41FuP91" target="_blank" rel="noopener" data-n="28" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820l5-mts1nbh1mk1sde" alt="" loading="lazy"><span class="num">#28</span><span class="off">-40%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820l5-mts1nbh1mk1sde" alt="" loading="lazy"><span class="num">#28</span><span class="off">-40%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Panela de Pressão 4,5L Com Visor Fechamento Interno Antiaderente MTA CORES</span><span class="preco">R$ 137,87</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/7fcKTIVj8N" target="_blank" rel="noopener" data-n="27" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mht13mcbmviaa4" alt="" loading="lazy"><span class="num">#27</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mht13mcbmviaa4" alt="" loading="lazy"><span class="num">#27</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Armário Cozinha Balcão 2 Portas 3 Gavetas Organizador Multiuso Larzen Móveis</span><span class="preco">R$ 279,57</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/30qRIbQAOe" target="_blank" rel="noopener" data-n="26" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lj-mvhu54mlmr5v0c" alt="" loading="lazy"><span class="num">#26</span><span class="off">-51%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lj-mvhu54mlmr5v0c" alt="" loading="lazy"><span class="num">#26</span><span class="off">-51%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Kit Potes de Vidro Herméticos Tampa Bambu para Mantimentos Grãos Café Resistente Zelvi - J</span><span class="preco">R$ 72,99</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/30qPpt1Nro" target="_blank" rel="noopener" data-n="25" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mpm9dmjg1mgwf2" alt="" loading="lazy"><span class="num">#25</span><span class="off">-46%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820ln-mpm9dmjg1mgwf2" alt="" loading="lazy"><span class="num">#25</span><span class="off">-46%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo De Panelas 10 Peças Antiaderente Conjunto com Tampas de Vidro e Kit de Utensílios Mar</span><span class="preco">R$ 185,14</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/W962di21k" target="_blank" rel="noopener" data-n="24" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-82581-mr7bu143p9mqe3" alt="" loading="lazy"><span class="num">#24</span><span class="off">-25%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-82581-mr7bu143p9mqe3" alt="" loading="lazy"><span class="num">#24</span><span class="off">-25%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo Toalha de Banho 4 Peças 100% Algodão Grossa Felpuda Super Macia Excelente Absorção Ne</span><span class="preco">R$ 74,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/9fNL3lAOCe" target="_blank" rel="noopener" data-n="24" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-7rcex-lslue7zt1z3pfc" alt="" loading="lazy"><span class="num">#24</span><span class="off">-20%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-7rcex-lslue7zt1z3pfc" alt="" loading="lazy"><span class="num">#24</span><span class="off">-20%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Kit Cozinha Completa: Escorredor de Louça + Lixeira 5L + Porta Detergente + Rodinho de Pia</span><span class="preco">R$ 36,60</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/80F8VmlFvf" target="_blank" rel="noopener" data-n="23" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m90cbndngwsi41" alt="" loading="lazy"><span class="num">#23</span><span class="off">-62%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m90cbndngwsi41" alt="" loading="lazy"><span class="num">#23</span><span class="off">-62%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Escova De Limpeza 9 Em 1  Elétrica Giratória Com Cabo Alongador</span><span class="preco">R$ 68,50</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/4LLnQKwJ9w" target="_blank" rel="noopener" data-n="22" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lh-mpm9dmjlux36be" alt="" loading="lazy"><span class="num">#22</span><span class="off">-46%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lh-mpm9dmjlux36be" alt="" loading="lazy"><span class="num">#22</span><span class="off">-46%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo De Panelas 10 Peças Antiaderente Conjunto com Tampas de Vidro e Kit de Utensílios Mar</span><span class="preco">R$ 185,14</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/1qeTd5cxK8" target="_blank" rel="noopener" data-n="21" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/br-11134201-820lq-mqxxfib8s6iuea" alt="" loading="lazy"><span class="num">#21</span><span class="off">-44%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134201-820lq-mqxxfib8s6iuea" alt="" loading="lazy"><span class="num">#21</span><span class="off">-44%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo De Toalhas 4 Peças - Banho e Rosto Algodão Antipiling Yuna Karsten - BF Casa</span><span class="preco">R$ 141,05</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/1LiD2AerL5" target="_blank" rel="noopener" data-n="20" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-825b9-mwk56jl26gpa1e" alt="" loading="lazy"><span class="num">#20</span><span class="off">-25%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-825b9-mwk56jl26gpa1e" alt="" loading="lazy"><span class="num">#20</span><span class="off">-25%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo de Toalha 4 Peças Karsten 100% Algodão Felpuda Macia Excelente Absorção Banho e Rosto</span><span class="preco">R$ 135,53</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/3g66d6yqVs" target="_blank" rel="noopener" data-n="19" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820l7-muwnsli3fuo1c6" alt="" loading="lazy"><span class="num">#19</span><span class="off">-29%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820l7-muwnsli3fuo1c6" alt="" loading="lazy"><span class="num">#19</span><span class="off">-29%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Conjunto de Panelas 10 Peças Luxo Alumínio Antiaderente Com Utensílios e Tampa de Vidro Fo</span><span class="preco">R$ 220,30</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/60U2h1OLdu" target="_blank" rel="noopener" data-n="18" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mra6ut14j11h76" alt="" loading="lazy"><span class="num">#18</span><span class="off">-29%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lg-mra6ut14j11h76" alt="" loading="lazy"><span class="num">#18</span><span class="off">-29%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Kit Lixeira Cozinha 5L E Dispenser Porta Detergente Luxo</span><span class="preco">R$ 76,99</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/1LiD2AerL5" target="_blank" rel="noopener" data-n="17" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-825b9-mwk56jl26gpa1e" alt="" loading="lazy"><span class="num">#17</span><span class="off">-25%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-825b9-mwk56jl26gpa1e" alt="" loading="lazy"><span class="num">#17</span><span class="off">-25%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo de Toalha 4 Peças Karsten 100% Algodão Felpuda Macia Excelente Absorção Banho e Rosto</span><span class="preco">R$ 135,53</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/3LTGEV07Bq" target="_blank" rel="noopener" data-n="16" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-821f4-mgn7gut3553e33" alt="" loading="lazy"><span class="num">#16</span><span class="off">-46%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-821f4-mgn7gut3553e33" alt="" loading="lazy"><span class="num">#16</span><span class="off">-46%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo De Panelas Induçao Antiaderente Cerâmica 10 Peças Ppg  Pfoa Free Vanila Premium</span><span class="preco">R$ 352,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/7pvfNHdZgP" target="_blank" rel="noopener" data-n="15" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-825ay-mfx8xalwho21f0" alt="" loading="lazy"><span class="num">#15</span><span class="off">-54%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-825ay-mfx8xalwho21f0" alt="" loading="lazy"><span class="num">#15</span><span class="off">-54%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Afiador Profissional de Facas Aço Tungstênio Pedra Diamantada Lâminas Tesoura Jardinagem C</span><span class="preco">R$ 13,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/4fye6xb4RD" target="_blank" rel="noopener" data-n="14" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lrhtx4vjhukt19" alt="" loading="lazy"><span class="num">#14</span><span class="off">-6%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lrhtx4vjhukt19" alt="" loading="lazy"><span class="num">#14</span><span class="off">-6%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">50 cabides acrílico adulto reforçado para loja direto da fabrica</span><span class="preco">R$ 61,98</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/40ix1ixZpu" target="_blank" rel="noopener" data-n="13" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mf2p13dpzuvbd9" alt="" loading="lazy"><span class="num">#13</span><span class="off">-38%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mf2p13dpzuvbd9" alt="" loading="lazy"><span class="num">#13</span><span class="off">-38%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo de Panelas Legacy Antiaderente Revestimento Cerâmico 5 Peças Tampa de Vidro</span><span class="preco">R$ 319,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/5AuuCNnj5e" target="_blank" rel="noopener" data-n="12" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-7rd48-lupf3z3a40mxf1" alt="" loading="lazy"><span class="num">#12</span><span class="off">-79%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-7rd48-lupf3z3a40mxf1" alt="" loading="lazy"><span class="num">#12</span><span class="off">-79%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Batedor Misturador Mixer Elétrico para Bebidas Leite Café Clara de Ovo 2 em 1</span><span class="preco">R$ 18,69</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/4LLmuaYrMx" target="_blank" rel="noopener" data-n="11" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-7rbkc-lpcgfnwj651k1e" alt="" loading="lazy"><span class="num">#11</span><span class="off">-62%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-7rbkc-lpcgfnwj651k1e" alt="" loading="lazy"><span class="num">#11</span><span class="off">-62%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Fone de Ouvido entrada lightning para Iphone Microfone Bluetooth</span><span class="preco">R$ 11,49</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/30qMlRf5PI" target="_blank" rel="noopener" data-n="10" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-824gu-mfob2lqxm5u61e" alt="" loading="lazy"><span class="num">#10</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-824gu-mfob2lqxm5u61e" alt="" loading="lazy"><span class="num">#10</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Relogio Smartwatch Inteligente Rosa Bluetooth Pulseira</span><span class="preco">R$ 334,86</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/3B9pohvL9C" target="_blank" rel="noopener" data-n="9" data-cat="cozinha">
-    <img src="https://cf.shopee.com.br/file/br-11134207-820lu-mwrh395j0rup38" alt="" loading="lazy"><span class="num">#9</span><span class="off">-32%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820lu-mwrh395j0rup38" alt="" loading="lazy"><span class="num">#9</span><span class="off">-32%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Jogo De Panelas 10 Peças Antiaderente Conjunto Frigideira Fervedor tampa de vidro Cor Coff</span><span class="preco">R$ 209,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/4qI0wHPREq" target="_blank" rel="noopener" data-n="8" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfiafbcdui2o6a" alt="" loading="lazy"><span class="num">#8</span><span class="off">-25%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfiafbcdui2o6a" alt="" loading="lazy"><span class="num">#8</span><span class="off">-25%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Fone Sports Sem Fio Fitness Bluetooth Kaidi KD-901 Academia e Corridas</span><span class="preco">R$ 49,49</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/2qWwZ8fikJ" target="_blank" rel="noopener" data-n="7" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-824hp-mfo9om9cwqvf43" alt="" loading="lazy"><span class="num">#7</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-824hp-mfo9om9cwqvf43" alt="" loading="lazy"><span class="num">#7</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Smartwatch Inteligente Bluetooth FT50: Preto e Esportivo</span><span class="preco">R$ 339,62</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/5qAahAG8DQ" target="_blank" rel="noopener" data-n="6" data-cat="casa">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-7ratk-ma318jb4a6ng62" alt="" loading="lazy"><span class="num">#6</span><span class="off">-71%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-7ratk-ma318jb4a6ng62" alt="" loading="lazy"><span class="num">#6</span><span class="off">-71%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Sapateira Organizadora com 9 Prateleiras para Organizar Sapatos Calçados Chinelos Roupas O</span><span class="preco">R$ 57,99</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/W91mJfw26" target="_blank" rel="noopener" data-n="5" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-822yy-miaee2iwrp4zd6" alt="" loading="lazy"><span class="num">#5</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-822yy-miaee2iwrp4zd6" alt="" loading="lazy"><span class="num">#5</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Fone Ouvido Kaidi Bluetooth 5.3 Sem Fio Kd790 Branco Kaidi</span><span class="preco">R$ 58,85</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/7VIm7iNxHG" target="_blank" rel="noopener" data-n="4" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-824hs-mfo9nysslvrc48" alt="" loading="lazy"><span class="num">#4</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-824hs-mfo9nysslvrc48" alt="" loading="lazy"><span class="num">#4</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Relógio Smartwatch Bluetooth K8 Azul Carregamento Indução</span><span class="preco">R$ 420,54</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/3g63YfcY3M" target="_blank" rel="noopener" data-n="3" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/sg-11134202-7rdwt-mbvvro347ihi88" alt="" loading="lazy"><span class="num">#3</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134202-7rdwt-mbvvro347ihi88" alt="" loading="lazy"><span class="num">#3</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">RELÓGIO Smartwatch - 49mm c/ 7 Pulseiras - ULTRA 9</span><span class="preco">R$ 377,90</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/7fcCK1NJwH" target="_blank" rel="noopener" data-n="2" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/sg-11134201-824hz-mfo9o8zze6mibf" alt="" loading="lazy"><span class="num">#2</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-824hz-mfo9o8zze6mibf" alt="" loading="lazy"><span class="num">#2</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Smartwatch Bluetooth Carregamento Indução Pulseira Magnética</span><span class="preco">R$ 420,54</span><span class="btn">Ver na Shopee</span></span>
   </a>
   <a class="card" href="https://s.shopee.com.br/3B9mxDVmcM" target="_blank" rel="noopener" data-n="1" data-cat="eletronicos">
-    <img src="https://cf.shopee.com.br/file/br-11134201-820lt-mr17lfqgpfrb78" alt="" loading="lazy"><span class="num">#1</span><span class="off">-54%</span>
+    <span class="foto"><img src="https://cf.shopee.com.br/file/br-11134201-820lt-mr17lfqgpfrb78" alt="" loading="lazy"><span class="num">#1</span><span class="off">-54%</span><span class="selo shopee">Shopee</span></span>
     <span class="info"><span class="nome">Fone Bluetooth 5.3 Original  Cancelamento de Ruído + Bateria 30h À Prova D’Água</span><span class="preco">R$ 115,00</span><span class="btn">Ver na Shopee</span></span>
   </a>
 </main>
-<footer>Atualizado em 23/12/2026 15:45. O preço é o do dia do post e pode mudar: vale o que aparecer na loja. Links de afiliado: posso receber comissão pelas compras, sem custo extra para você. Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.</footer>
+<footer>Atualizado em 23/12/2026 20:38. O preço é o do dia do post e pode mudar: vale o que aparecer na loja. Links de afiliado: posso receber comissão pelas compras, sem custo extra para você. Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.</footer>
 <script>
 {
   const $ = id => document.getElementById(id);
