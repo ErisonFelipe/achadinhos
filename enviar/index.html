@@ -56,6 +56,22 @@
   li .nome { flex:1; min-width:0; font-size:.9rem; overflow-wrap:anywhere; }
   li .nome small { color:var(--cinza); display:block; }
   .linha { display:flex; gap:10px; align-items:center; justify-content:space-between; }
+  .abas { display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f3e6dd; border-radius:14px; padding:5px; margin-bottom:16px; }
+  .abas button { background:none; color:var(--texto); padding:12px 6px; }
+  .abas button[aria-selected=true] { background:#fff; box-shadow:0 1px 4px #0002; }
+  .opcoes { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opcoes label { display:flex; gap:8px; align-items:center; margin:0; padding:12px; border:1px solid #e5d8cf; border-radius:12px; font-weight:600; }
+  .opcoes input { width:18px; height:18px; accent-color:var(--rose-esc); margin:0; }
+  .opcoes small { display:block; font-weight:400; color:var(--cinza); }
+  .opcoes label:has(:checked) { border-color:var(--rose-esc); background:#fff5f2; }
+  .fotos { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+  .fotos div { position:relative; aspect-ratio:4/5; }
+  .fotos img { width:100%; height:100%; object-fit:cover; border-radius:10px; background:#f3e6dd; display:block; }
+  .fotos b { position:absolute; left:6px; bottom:6px; background:#4a3530cc; color:#fff; border-radius:8px; padding:1px 8px; font-size:.8rem; }
+  .fotos button { position:absolute; right:0; top:0; width:44px; height:44px; padding:0; background:none; }
+  .fotos button span { display:block; width:28px; height:28px; line-height:28px; margin:auto; border-radius:50%; background:#fff; color:#a33; box-shadow:0 1px 3px #0004; }
+  .fila-larga { width:100%; margin-top:10px; padding:14px; }
+  .fila-larga:disabled { opacity:.5; }
   .escondido { display:none !important; }
   a { color:var(--rose-esc); }
 </style>
@@ -83,8 +99,49 @@
   <button class="perigo mini" id="btnEsquecer" type="button" style="margin-top:12px">Apagar token deste celular</button>
 </section>
 
-<!-- Envio -->
-<section class="card" id="telaEnvio">
+<div class="abas" role="tablist">
+  <button type="button" role="tab" id="abaProduto" aria-controls="telaEnvio" aria-selected="true">🛍️ Produto</button>
+  <button type="button" role="tab" id="abaLivre" aria-controls="telaLivre" aria-selected="false">💬 Conteúdo livre</button>
+</div>
+
+<!-- Conteúdo livre: qualquer coisa, sem produto -->
+<section class="card escondido" id="telaLivre" role="tabpanel" aria-labelledby="abaLivre">
+  <h2>1. Fotos ou vídeo</h2>
+  <div class="botoes">
+    <label class="escolher"><span>🎥</span>Gravar vídeo
+      <input type="file" id="livreCamera" accept="video/*" capture="environment"></label>
+    <label class="escolher"><span>📷</span>Tirar foto
+      <input type="file" id="livreFoto" accept="image/*" capture="environment"></label>
+    <label class="escolher larga"><span>🖼️</span>Da galeria (1 vídeo ou até 10 fotos)
+      <input type="file" id="livreGaleria" accept="video/*,image/*" multiple></label>
+  </div>
+  <div id="livreFotos" class="fotos escondido"></div>
+  <video id="livrePrevia" class="escondido" controls playsinline muted></video>
+  <button class="perigo mini escondido" id="livreTirarVideo" type="button" style="margin-top:8px">Tirar o vídeo</button>
+  <div id="livreInfo" class="info">Vai do jeito que está: sem moldura, sem preço e sem número.</div>
+  <div id="livreAviso" class="aviso escondido"></div>
+
+  <h2 style="margin-top:20px">2. Onde sai</h2>
+  <div class="opcoes">
+    <label><input type="radio" name="livreFormato" value="feed" checked><span>Feed<small>vídeo vira Reel</small></span></label>
+    <label><input type="radio" name="livreFormato" value="story"><span>Stories<small>some em 24 h</small></span></label>
+  </div>
+  <div class="info">Nos dois casos, no Instagram e na Página do Facebook.</div>
+
+  <div id="livreCampoLegenda">
+    <label for="livreLegenda">Legenda (opcional)</label>
+    <textarea id="livreLegenda" maxlength="2200" placeholder="Escreva o que quiser..."></textarea>
+  </div>
+
+  <button class="principal" id="btnLivreAgora" type="button" disabled>🚀 Postar agora</button>
+  <button class="sec fila-larga" id="btnLivreFila" type="button" disabled>Deixar na fila das 20h30</button>
+  <div class="info">Na fila, sai 1 por dia, no lugar do post da Teté.</div>
+  <progress id="livreProgresso" class="escondido" max="100" value="0"></progress>
+  <div id="livreStatus" class="aviso escondido" role="status"></div>
+</section>
+
+<!-- Envio de produto -->
+<section class="card" id="telaEnvio" role="tabpanel" aria-labelledby="abaProduto">
   <h2>1. Vídeo ou foto</h2>
   <div class="botoes">
     <label class="escolher"><span>🎥</span>Gravar vídeo
@@ -127,10 +184,11 @@
 <section class="card">
   <div class="linha"><h2 style="margin:0">Fila do robô</h2>
     <button class="sec mini" id="btnAtualizar" type="button">↻ Atualizar</button></div>
-  <div class="info">Vídeos saem às 11h e 19h. Anúncios com foto ou só link saem às 9h, 12h, 15h, 18h e 21h, no lugar da oferta automática. Um por vez.</div>
+  <div class="info">Vídeos saem às 11h e 19h. Anúncios com foto ou só link saem às 9h, 12h, 15h, 18h e 21h, no lugar da oferta automática. Conteúdo livre sai às 20h30, no lugar da Teté. Um por vez.</div>
   <ul id="fila" style="margin-top:8px"></ul>
   <button class="sec escondido" id="btnPostarAgora" type="button" style="width:100%;margin-top:12px">🚀 Postar o próximo vídeo agora</button>
   <button class="sec escondido" id="btnAnuncioAgora" type="button" style="width:100%;margin-top:12px">🚀 Postar o próximo anúncio agora</button>
+  <button class="sec escondido" id="btnLivreProximo" type="button" style="width:100%;margin-top:12px">🚀 Postar o próximo conteúdo livre agora</button>
   <div id="filaStatus" class="aviso escondido"></div>
 </section>
 
@@ -160,13 +218,13 @@ $("btnSalvarCfg").onclick = async () => {
     if (!r.permissions || !r.permissions.push) throw new Error("o token não tem permissão de escrita (Contents: Read and write).");
     s.className = "aviso ok"; s.textContent = "✅ Tudo certo, conectado em " + r.full_name + ".";
     setTimeout(() => mostrarConfig(false), 1200);
-    atualizarFila(); atualizarBotao();
+    atualizarFila(); atualizarBotao(); livreDesenhar();
   } catch (e) { s.className = "aviso erro"; s.textContent = "❌ " + e.message; }
 };
 $("btnEsquecer").onclick = () => {
   localStorage.removeItem("gh_token"); cfg.token = ""; $("cfgToken").value = "";
   $("cfgStatus").className = "aviso"; $("cfgStatus").textContent = "Token apagado deste celular.";
-  atualizarBotao();
+  atualizarBotao(); livreDesenhar();
 };
 
 // ---------- GitHub API ----------
@@ -389,7 +447,7 @@ async function atualizarFila() {
       try { return await gh(`/repos/${cfg.repo}/contents/${pasta}?ref=${encodeURIComponent(cfg.branch)}`); }
       catch (e) { if (e.status !== 404) throw e; return []; }
     };
-    const [arqVideos, arqAnuncios] = await Promise.all([listar("videos"), listar("anuncios")]);
+    const [arqVideos, arqAnuncios, arqLivre] = await Promise.all([listar("videos"), listar("anuncios"), listar("livre")]);
     const semExt = (n) => n.replace(/\.[^.]+$/, ""), semId = (n) => n.replace(/^\d{6,}-/, "");
     const videos = arqVideos.filter((i) => /\.(mp4|mov)$/i.test(i.name)).sort((a, b) => a.name.localeCompare(b.name))
       .map((v) => ({ principal: v, txt: arqVideos.find((t) => t.name === semExt(v.name) + ".txt"), icone: "🎬",
@@ -398,9 +456,15 @@ async function atualizarFila() {
       .sort((a, b) => semId(a.name).localeCompare(semId(b.name)))
       .map((t) => { const f = arqAnuncios.find((i) => i !== t && semExt(i.name) === semExt(t.name));
                     return { principal: t, extra: f, txt: t, icone: f ? "📷" : "🔗", detalhe: f ? "foto" : "só o link" }; });
+    const livres = arqLivre.filter((i) => /\.txt$/.test(i.name) && i.name !== "LEIA-ME.txt").sort((a, b) => a.name.localeCompare(b.name))
+      .map((t) => { const base = semExt(t.name), midias = arqLivre.filter((i) => i !== t && [semExt(i.name), semExt(i.name).replace(/-\d{1,2}$/, "")].includes(base));
+                    const ehVideo = midias.some((i) => /\.(mp4|mov)$/i.test(i.name));
+                    return { principal: t, extras: midias, txt: t, icone: "💬",
+                             detalhe: "conteúdo livre · " + (ehVideo ? "vídeo" : midias.length === 1 ? "1 foto" : midias.length + " fotos") }; });
+    $("btnLivreProximo").classList.toggle("escondido", !livres.length);
     $("btnPostarAgora").classList.toggle("escondido", !videos.length);
     $("btnAnuncioAgora").classList.toggle("escondido", !anuncios.length);
-    const fila = [...videos, ...anuncios];
+    const fila = [...videos, ...anuncios, ...livres];
     ul.innerHTML = "";
     if (!fila.length) { ul.innerHTML = "<li><span class='nome'>Fila vazia. O robô só vai postar as ofertas automáticas.</span></li>"; return; }
     for (const item of fila) {
@@ -416,7 +480,7 @@ async function atualizarFila() {
         if (del.dataset.armado !== "1") { del.dataset.armado = "1"; del.textContent = "Certeza?"; setTimeout(() => { del.dataset.armado = ""; del.textContent = "Apagar"; }, 4000); return; }
         del.disabled = true; del.textContent = "...";
         try {
-          const caminhos = new Set([v, txt, item.extra].filter(Boolean).map((i) => i.path));
+          const caminhos = new Set([v, txt, item.extra, ...(item.extras || [])].filter(Boolean).map((i) => i.path));
           await commitar([...caminhos].map((path) => ({ path, sha: null })), "Removido da fila pelo celular"); atualizarFila();
         } catch (e) { fs.className = "aviso erro"; fs.textContent = "❌ " + e.message; del.disabled = false; del.textContent = "Apagar"; }
       };
@@ -425,11 +489,11 @@ async function atualizarFila() {
   } catch (e) { ul.innerHTML = ""; fs.className = "aviso erro"; fs.textContent = "❌ " + e.message; }
 }
 $("btnAtualizar").onclick = atualizarFila;
-async function postarAgora(botao, workflow, oque) {
+async function postarAgora(botao, workflow, oque, inputs) {
   const fs = $("filaStatus");
   botao.disabled = true; fs.className = "aviso"; fs.textContent = "Chamando o robô...";
   try {
-    await gh(`/repos/${cfg.repo}/actions/workflows/${workflow}/dispatches`, { method: "POST", body: JSON.stringify({ ref: cfg.branch }) });
+    await gh(`/repos/${cfg.repo}/actions/workflows/${workflow}/dispatches`, { method: "POST", body: JSON.stringify({ ref: cfg.branch, inputs }) });
     fs.className = "aviso ok"; fs.textContent = `🚀 Robô acordado. Em uns 2 a 5 minutos ${oque} aparece. Um toque só basta: outro toque posta mais um.`;
   } catch (e) {
     fs.className = "aviso erro";
@@ -438,6 +502,116 @@ async function postarAgora(botao, workflow, oque) {
 }
 $("btnPostarAgora").onclick = (e) => postarAgora(e.currentTarget, "reels.yml", "o Reel");
 $("btnAnuncioAgora").onclick = (e) => postarAgora(e.currentTarget, "postar.yml", "o anúncio");
+$("btnLivreProximo").onclick = (e) => postarAgora(e.currentTarget, "entretenimento.yml", "o post", { modo: "livre" });
+
+// ---------- Conteúdo livre ----------
+const MAX_FOTOS = 10;
+const livre = { video: null, fotos: [], ocupado: false };
+const livreStory = () => document.querySelector("input[name=livreFormato]:checked").value === "story";
+function abrirAba(qual) {
+  const ehLivre = qual === "livre";
+  $("telaLivre").classList.toggle("escondido", !ehLivre); $("telaEnvio").classList.toggle("escondido", ehLivre);
+  $("abaLivre").setAttribute("aria-selected", ehLivre); $("abaProduto").setAttribute("aria-selected", !ehLivre);
+  localStorage.setItem("aba", qual);
+}
+$("abaLivre").onclick = () => abrirAba("livre");
+$("abaProduto").onclick = () => abrirAba("produto");
+
+async function livreEscolher(arquivos) {
+  if (livre.ocupado) return;
+  const ehVideo = (a) => /^video\//.test(a.type) || /\.(mp4|mov)$/i.test(a.name || "");
+  const v = arquivos.find(ehVideo), recados = [];
+  if (v) {
+    if (arquivos.length > 1 || livre.fotos.length) recados.push("ℹ️ Vídeo vai sozinho: fiquei só com ele.");
+    livre.video = v; livre.fotos = [];
+  } else {
+    livre.video = null; livre.ocupado = true; livreDesenhar();
+    $("livreInfo").textContent = "Preparando as fotos...";
+    for (const a of arquivos) {
+      if (livre.fotos.length >= MAX_FOTOS) { recados.push(`⚠️ O carrossel aceita até ${MAX_FOTOS} fotos. As que passaram ficaram de fora.`); break; }
+      try { const blob = await prepararFoto(a); livre.fotos.push({ blob, url: URL.createObjectURL(blob) }); }
+      catch (_) { recados.push(`❌ Não consegui abrir ${a.name || "uma foto"}. Tire um print dela e mande o print.`); }
+    }
+    livre.ocupado = false;
+  }
+  livreDesenhar(recados);
+}
+function livreDesenhar(recados = []) {
+  const grade = $("livreFotos"), p = $("livrePrevia"), av = $("livreAviso"), story = livreStory();
+  grade.innerHTML = ""; grade.classList.toggle("escondido", !livre.fotos.length);
+  livre.fotos.forEach((f, i) => {
+    const d = document.createElement("div"), img = document.createElement("img"), n = document.createElement("b"), x = document.createElement("button");
+    img.src = f.url; img.alt = `Foto ${i + 1}`; n.textContent = i + 1;
+    x.type = "button"; x.setAttribute("aria-label", `Tirar a foto ${i + 1}`); x.innerHTML = "<span>✕</span>";
+    x.onclick = () => { if (livre.ocupado) return; URL.revokeObjectURL(f.url); livre.fotos.splice(i, 1); livreDesenhar(); };
+    d.append(img, n, x); grade.appendChild(d);
+  });
+  p.classList.toggle("escondido", !livre.video); $("livreTirarVideo").classList.toggle("escondido", !livre.video);
+  if (!livre.video) { p.removeAttribute("src"); p._arq = null; }
+  else if (p._arq !== livre.video) { p._arq = livre.video; p.src = URL.createObjectURL(livre.video); }
+  const mb = livre.video ? livre.video.size / 1048576 : 0, seg = livre.video && p.readyState ? p.duration : 0;
+  $("livreInfo").textContent = livre.video ? `Vídeo · ${mb.toFixed(1)} MB${seg && isFinite(seg) ? ` · ${Math.round(seg)} s` : ""}`
+    : livre.fotos.length > 1 ? `Carrossel com ${livre.fotos.length} fotos, nesta ordem.`
+    : "Vai do jeito que está: sem moldura, sem preço e sem número.";
+  $("livreCampoLegenda").classList.toggle("escondido", story);
+  let trava = false;
+  if (mb > LIMITE_MB) { trava = true; recados.push(`❌ Vídeo grande demais (${mb.toFixed(0)} MB). O limite é ~${LIMITE_MB} MB: corte ou grave em 1080p.`); }
+  if (story && livre.fotos.length > 1) { trava = true; recados.push("❌ Story leva 1 foto por vez. Deixe só uma, ou mande no Feed."); }
+  if (story && seg > 60) recados.push("⚠️ Story com mais de 60 s: as redes podem recusar. Melhor cortar.");
+  if (!story && seg > 90) recados.push("⚠️ Mais de 90 s: sai no Instagram, mas a Página do Facebook recusa.");
+  av.className = "aviso" + (trava ? " erro" : "") + (recados.length ? "" : " escondido"); av.textContent = recados.join("\n");
+  av.style.whiteSpace = "pre-wrap";
+  const pode = cfg.token && !livre.ocupado && !trava && (livre.video || livre.fotos.length);
+  $("btnLivreAgora").disabled = $("btnLivreFila").disabled = !pode;
+  $("btnLivreAgora").textContent = cfg.token ? "🚀 Postar agora" : "Configure o token em ⚙️ Ajustes";
+}
+$("livrePrevia").onloadedmetadata = () => livreDesenhar();
+$("livreTirarVideo").onclick = () => { if (!livre.ocupado) { livre.video = null; livreDesenhar(); } };
+for (const el of document.querySelectorAll("input[name=livreFormato]")) el.onchange = () => livreDesenhar();
+for (const id of ["livreCamera", "livreFoto", "livreGaleria"])
+  $(id).onchange = (e) => { const l = [...e.target.files]; e.target.value = ""; if (l.length) livreEscolher(l); };
+
+async function livreEnviar(agora) {
+  const st = $("livreStatus"), barra = $("livreProgresso"), story = livreStory(), legenda = $("livreLegenda").value.trim();
+  const base = `livre/cel-${carimbo()}`;
+  let txt = `formato: ${story ? "story" : "feed"}\n`;
+  if (legenda && !story) txt += "legenda: " + legenda.replace(/\r?\n/g, "\\n") + "\n";
+  const midias = livre.video ? [{ arq: livre.video, path: `${base}.${extensao(livre.video)}` }]
+    : livre.fotos.map((f, i) => ({ arq: f.blob, path: `${base}${livre.fotos.length > 1 ? "-" + (i + 1) : ""}.jpg` }));
+  livre.ocupado = true; livreDesenhar();
+  barra.classList.remove("escondido"); barra.value = 0;
+  st.className = "aviso"; st.textContent = "Preparando...";
+  let naFila = false;
+  try {
+    const itens = [];
+    for (const [i, m] of midias.entries()) {
+      const b64 = await lerBase64(m.arq);
+      st.textContent = `Enviando${midias.length > 1 ? ` foto ${i + 1} de ${midias.length}` : ""}... (não feche o app)`;
+      const corpo = new Blob(['{"encoding":"base64","content":"', b64, '"}'], { type: "application/json" });
+      itens.push({ path: m.path, sha: await subirBlobGrande(corpo, (f) => { barra.value = Math.round((i + f) / midias.length * 95); }) });
+    }
+    st.textContent = "Colocando na fila...";
+    const blobTxt = await gh(`/repos/${cfg.repo}/git/blobs`, { method: "POST", body: JSON.stringify({ content: txt, encoding: "utf-8" }) });
+    itens.push({ path: `${base}.txt`, sha: blobTxt.sha });
+    await commitar(itens, "Conteúdo livre novo pelo celular");
+    naFila = true; barra.value = 100;
+    if (agora) await gh(`/repos/${cfg.repo}/actions/workflows/entretenimento.yml/dispatches`, { method: "POST",
+      body: JSON.stringify({ ref: cfg.branch, inputs: { modo: "livre", arquivo: base.slice(6) + ".txt" } }) });
+    st.className = "aviso ok";
+    st.textContent = agora ? "🚀 Robô acordado! Aparece em uns 2 a 5 minutos (vídeo pode demorar mais). Se depois disso ainda estiver na fila aqui embaixo, ele não conseguiu postar."
+      : "✅ Na fila! Sai às 20h30, no lugar da Teté (o GitHub costuma atrasar um pouco).";
+  } catch (e) {
+    st.className = "aviso erro";
+    st.textContent = naFila ? "⚠️ Ficou na fila das 20h30, mas não consegui postar agora: " + (e.status === 403 ? "o token não tem permissão Actions: Read and write." : e.message)
+      : "❌ Não foi: " + e.message;
+  } finally {
+    livre.ocupado = false;
+    if (naFila) { livre.fotos.forEach((f) => URL.revokeObjectURL(f.url)); livre.fotos = []; livre.video = null; $("livreLegenda").value = ""; atualizarFila(); }
+    livreDesenhar(); setTimeout(() => barra.classList.add("escondido"), 1500);
+  }
+}
+$("btnLivreAgora").onclick = () => livreEnviar(true);
+$("btnLivreFila").onclick = () => livreEnviar(false);
 
 // ---------- Compartilhar da galeria (Android) ----------
 async function lerCompartilhado() {
@@ -445,18 +619,24 @@ async function lerCompartilhado() {
   history.replaceState(null, "", location.pathname);
   const c = await caches.open("compartilhado");
   const rv = await c.match("video"), rt = await c.match("texto");
+  const link = rt ? extrairLink(await rt.text()) : "";
+  // Compartilhou com link? É produto. Sem link, vai para a aba que estava em uso.
+  const paraLivre = !link && localStorage.getItem("aba") === "livre";
+  if (!paraLivre) abrirAba("produto");
   if (rv) {
     const blob = await rv.blob();
     const nome = decodeURIComponent(rv.headers.get("X-Nome") || "video.mp4");
-    await escolherArquivo(new File([blob], nome, { type: blob.type || "video/mp4" }));
+    const arquivo = new File([blob], nome, { type: blob.type || "video/mp4" });
+    if (paraLivre) await livreEscolher([arquivo]); else await escolherArquivo(arquivo);
   }
-  if (rt) { const t = await rt.text(); const l = extrairLink(t); if (l) { $("link").value = l; analisarLink(); } }
+  if (link) { $("link").value = link; analisarLink(); }
   await c.delete("video"); await c.delete("texto");
 }
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 if (!cfg.token) mostrarConfig(true);
-atualizarBotao(); atualizarFila(); lerCompartilhado();
+abrirAba(localStorage.getItem("aba") === "livre" ? "livre" : "produto");
+atualizarBotao(); livreDesenhar(); atualizarFila(); lerCompartilhado();
 </script>
 </body>
 </html>
