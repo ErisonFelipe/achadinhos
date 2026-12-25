@@ -134,8 +134,8 @@
   </div>
 
   <button class="principal" id="btnLivreAgora" type="button" disabled>🚀 Postar agora</button>
-  <button class="sec fila-larga" id="btnLivreFila" type="button" disabled>Deixar na fila das 20h30</button>
-  <div class="info">Na fila, sai 1 por dia, no lugar do post da Teté.</div>
+  <button class="sec fila-larga" id="btnLivreFila" type="button" disabled>Deixar na fila dos memes</button>
+  <div class="info">Na fila, sai no próximo horário de meme (a partir das 9h, 12h, 16h e 19h), no lugar da Teté.</div>
   <progress id="livreProgresso" class="escondido" max="100" value="0"></progress>
   <div id="livreStatus" class="aviso escondido" role="status"></div>
 </section>
@@ -184,7 +184,7 @@
 <section class="card">
   <div class="linha"><h2 style="margin:0">Fila do robô</h2>
     <button class="sec mini" id="btnAtualizar" type="button">↻ Atualizar</button></div>
-  <div class="info">Vídeos saem às 11h e 19h. Anúncios com foto ou só link saem às 9h, 12h, 15h, 18h e 21h, no lugar da oferta automática. Conteúdo livre sai às 20h30, no lugar da Teté. Um por vez.</div>
+  <div class="info">Vídeos saem às 11h e 19h. Anúncios com foto ou só link saem às 9h, 12h, 15h, 18h e 21h, no lugar da oferta automática. Conteúdo livre sai nos horários dos memes: 9h, 12h, 16h e 19h. Um por vez.</div>
   <ul id="fila" style="margin-top:8px"></ul>
   <button class="sec escondido" id="btnPostarAgora" type="button" style="width:100%;margin-top:12px">🚀 Postar o próximo vídeo agora</button>
   <button class="sec escondido" id="btnAnuncioAgora" type="button" style="width:100%;margin-top:12px">🚀 Postar o próximo anúncio agora</button>
@@ -599,10 +599,10 @@ async function livreEnviar(agora) {
       body: JSON.stringify({ ref: cfg.branch, inputs: { modo: "livre", arquivo: base.slice(6) + ".txt" } }) });
     st.className = "aviso ok";
     st.textContent = agora ? "🚀 Robô acordado! Aparece em uns 2 a 5 minutos (vídeo pode demorar mais). Se depois disso ainda estiver na fila aqui embaixo, ele não conseguiu postar."
-      : "✅ Na fila! Sai às 20h30, no lugar da Teté (o GitHub costuma atrasar um pouco).";
+      : "✅ Na fila! Sai no próximo horário de meme: 9h, 12h, 16h ou 19h (o GitHub costuma atrasar um pouco).";
   } catch (e) {
     st.className = "aviso erro";
-    st.textContent = naFila ? "⚠️ Ficou na fila das 20h30, mas não consegui postar agora: " + (e.status === 403 ? "o token não tem permissão Actions: Read and write." : e.message)
+    st.textContent = naFila ? "⚠️ Ficou na fila dos memes, mas não consegui postar agora: " + (e.status === 403 ? "o token não tem permissão Actions: Read and write." : e.message)
       : "❌ Não foi: " + e.message;
   } finally {
     livre.ocupado = false;
